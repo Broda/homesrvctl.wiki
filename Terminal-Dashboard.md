@@ -43,6 +43,7 @@ The dashboard now has:
 - The current TUI is read-only.
 - It lives in the main repo and ships with the same package.
 - It is built on top of existing `--json` command output rather than a separate backend service.
+- Those JSON command paths are kept quiet so the dashboard can consume them directly without parsing around probe output.
 - This keeps the regular CLI as the source of truth for operations and state.
 
 ## Current Limitations
