@@ -88,6 +88,14 @@ homesrvctl cloudflared reload --dry-run
 
 `reload` is only available when the detected runtime exposes a safe reload command.
 
+## Terminal Dashboard
+
+```bash
+homesrvctl tui
+```
+
+This opens a read-only terminal dashboard with stack summary, `cloudflared` status, and validation summary. Press `r` to refresh or `q` to quit.
+
 The generated `node` and `python` app templates also include a basic container healthcheck that probes a dedicated `/healthz` endpoint on the app’s internal port.
 
 Their generated `README.md` files now include explicit first-run guidance for `docker compose up --build`, checking container health, and when you actually need to create a `.env` override file.
