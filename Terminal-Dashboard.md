@@ -27,17 +27,17 @@ The first dashboard is intentionally small. It shows:
 - stack summary from `homesrvctl list --json`
 - `cloudflared` runtime and config summary from `homesrvctl cloudflared status --json`
 - validation summary from `homesrvctl validate --json`
-- stack actions for the selected hostname on the stacks section
+- global tool detail for `cloudflared` and validation
+- stack actions for the focused hostname in the control pane
 
 ## Controls
 
 - `r`: refresh immediately
-- `tab`, arrow keys, or `w`/`s`: move between sections
-- `a` / `d`: move between stacks when the stacks section is selected
-- `i`: run `homesrvctl site init <hostname>` for the selected stack
-- `g`: run `homesrvctl doctor <hostname>` for the selected stack
-- `u`: run `homesrvctl up <hostname>` for the selected stack
-- `t`: run `homesrvctl restart <hostname>` for the selected stack
+- `tab`, arrow keys, or `w`/`s`: move through the left control pane
+- `i`: run `homesrvctl site init <hostname>` for the focused stack
+- `g`: run `homesrvctl doctor <hostname>` for the focused stack
+- `u`: run `homesrvctl up <hostname>` for the focused stack
+- `t`: run `homesrvctl restart <hostname>` for the focused stack
 - `x`: run `homesrvctl down <hostname>` for the selected stack
 - `q`: quit
 
@@ -47,10 +47,17 @@ If `--refresh-seconds` is set above `0`, the dashboard also refreshes automatica
 
 The dashboard now has:
 
-- a summary area for stacks, `cloudflared`, and validation
-- a focused detail pane for the currently selected section
-- a stack action surface for the selected hostname
-- a footer showing controls and refresh mode
+- a full-width summary strip across the top with warm status cards for:
+  - stacks
+  - `cloudflared`
+  - validation
+- a left control pane that groups:
+  - `Tools`
+  - `Stacks`
+- a unified vertical cursor through the control pane
+- a right detail pane that follows the focused tool or stack
+- a persistent command/status bar showing focus, available actions, and the latest result
+- the standard Textual footer for key hints
 
 ## Design Notes
 
@@ -59,9 +66,10 @@ The dashboard now has:
 - Those JSON command paths are kept quiet so the dashboard can consume them directly without parsing around probe output.
 - This keeps the regular CLI as the source of truth for operations and state.
 - The roadmap now treats Textual as the replacement path for this UI rather than growing the current curses renderer indefinitely.
+- The summary strip is informational only; the left control pane is the actual operational navigation surface.
 
 ## Current Limitations
 
 - It requires an interactive terminal.
-- It is not a full-screen management UI yet; it is a compact status dashboard.
+- It is not a full-screen management UI yet; it is still an early dashboard rather than a full workflow shell.
 - Domain mutation and scaffold creation flows are not yet driven from the dashboard.
