@@ -79,3 +79,5 @@ The repo test suite also now checks that those generated files stay coherent acr
 The generated Dockerfiles now also use more realistic defaults: the Node scaffold installs runtime dependencies during build, and the Python scaffold sets standard runtime environment flags before installing requirements.
 
 The generated `node` and `python` apps now also share a clearer runtime baseline: `GET /`, `GET /healthz`, documented environment-variable inputs, and explicit `405` responses for unsupported methods.
+
+Their `.env.example` files now only include real runtime overrides that the scaffolded apps actually read.
