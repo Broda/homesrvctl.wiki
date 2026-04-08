@@ -70,7 +70,7 @@ homesrvctl cloudflared reload --dry-run
 
 `reload` is only available when the detected runtime exposes a safe reload command.
 
-The generated `node` and `python` app templates also include a basic container healthcheck that probes the scaffolded root endpoint on the app’s internal port.
+The generated `node` and `python` app templates also include a basic container healthcheck that probes a dedicated `/healthz` endpoint on the app’s internal port.
 
 Their generated `README.md` files now include explicit first-run guidance for `docker compose up --build`, checking container health, and when you actually need to create a `.env` override file.
 
