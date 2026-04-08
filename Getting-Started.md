@@ -94,16 +94,6 @@ homesrvctl cloudflared reload --dry-run
 homesrvctl tui
 ```
 
-This opens a read-only terminal dashboard with stack summary, `cloudflared` status, and validation summary. Press `r` to refresh or `q` to quit.
+This opens a read-only terminal dashboard with stack summary, `cloudflared` status, and validation summary.
 
-The generated `node` and `python` app templates also include a basic container healthcheck that probes a dedicated `/healthz` endpoint on the app’s internal port.
-
-Their generated `README.md` files now include explicit first-run guidance for `docker compose up --build`, checking container health, and when you actually need to create a `.env` override file.
-
-The repo test suite also now checks that those generated files stay coherent across ports, healthchecks, and rendered template manifests as the scaffolds evolve.
-
-The generated Dockerfiles now also use more realistic defaults: the Node scaffold installs runtime dependencies during build, and the Python scaffold sets standard runtime environment flags before installing requirements.
-
-The generated `node` and `python` apps now also share a clearer runtime baseline: `GET /`, `GET /healthz`, documented environment-variable inputs, and explicit `405` responses for unsupported methods.
-
-Their `.env.example` files now only include real runtime overrides that the scaffolded apps actually read.
+See [[Terminal-Dashboard]] for details.

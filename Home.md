@@ -5,6 +5,7 @@
 ## Start Here
 
 - [[Getting-Started]]
+- [[Terminal-Dashboard]]
 - [[Configuration]]
 - [[Domain-Workflow]]
 - [[Release-Process]]
