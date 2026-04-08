@@ -73,3 +73,5 @@ homesrvctl cloudflared reload --dry-run
 The generated `node` and `python` app templates also include a basic container healthcheck that probes the scaffolded root endpoint on the app’s internal port.
 
 Their generated `README.md` files now include explicit first-run guidance for `docker compose up --build`, checking container health, and when you actually need to create a `.env` override file.
+
+The repo test suite also now checks that those generated files stay coherent across ports, healthchecks, and rendered template manifests as the scaffolds evolve.
