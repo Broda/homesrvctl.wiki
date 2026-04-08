@@ -2,6 +2,8 @@
 
 `homesrvctl tui` launches a terminal dashboard backed by the existing JSON command surface.
 
+The current implementation is transitional. The project roadmap now treats Textual as the long-term implementation for `homesrvctl tui`, with the current curses-based dashboard kept only until the first Textual dashboard reaches parity.
+
 ## Launch
 
 ```bash
@@ -52,6 +54,7 @@ The dashboard now has:
 - It is built on top of existing `--json` command output rather than a separate backend service.
 - Those JSON command paths are kept quiet so the dashboard can consume them directly without parsing around probe output.
 - This keeps the regular CLI as the source of truth for operations and state.
+- The roadmap now treats Textual as the replacement path for this UI rather than growing the current curses renderer indefinitely.
 
 ## Current Limitations
 
