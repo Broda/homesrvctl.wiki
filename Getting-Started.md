@@ -60,6 +60,15 @@ homesrvctl config show --stack example.com --json
 homesrvctl domain status example.com --json
 ```
 
+## Static Website App Scaffold
+
+```bash
+homesrvctl app init www.example.com --template static
+homesrvctl up www.example.com
+```
+
+This generates a simple nginx-backed static site with `html/index.html` and a generated `README.md`.
+
 ## Cloudflared Runtime Controls
 
 ```bash
