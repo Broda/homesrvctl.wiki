@@ -22,6 +22,17 @@ homesrvctl domain remove example.com --dry-run
 - apex and wildcard ingress state
 - whether earlier ingress rules shadow the requested hostname
 - whether the current state looks repairable by `homesrvctl`
+- routing context for the apex stack:
+  - default ingress target
+  - effective ingress target
+  - selected profile
+  - source attribution for the effective target
+
+That routing context is useful when a stack is using:
+
+- the global default routing
+- a named routing profile
+- a routing profile plus direct stack-local override
 
 ## What `domain repair` Does
 
@@ -36,6 +47,7 @@ homesrvctl domain remove example.com --dry-run
 ## Useful Adjacent Commands
 
 ```bash
+homesrvctl config show --stack example.com --json
 homesrvctl cloudflared status
 homesrvctl cloudflared config-test
 homesrvctl cloudflared logs

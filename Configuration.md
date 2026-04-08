@@ -6,11 +6,13 @@ The default config file is:
 ~/.config/homesrvctl/config.yml
 ```
 
-## Initialize
+## Initialize And Inspect
 
 ```bash
 homesrvctl config init
 homesrvctl config init --json
+homesrvctl config show
+homesrvctl config show --stack example.com --json
 ```
 
 ## Default Shape
@@ -22,7 +24,46 @@ docker_network: web
 traefik_url: http://localhost:8081
 cloudflared_config: /etc/cloudflared/config.yml
 cloudflare_api_token: ""
+profiles: {}
 ```
+
+## Optional Routing Profiles
+
+You can define named routing profiles in the main config:
+
+```yaml
+profiles:
+  edge:
+    docker_network: edge
+    traefik_url: http://localhost:9000
+  internal:
+    docker_network: internal-web
+    traefik_url: http://localhost:8082
+```
+
+## Stack-Local Overrides
+
+Per-stack overrides may also be stored in:
+
+```text
+/srv/homesrvctl/sites/<hostname>/homesrvctl.yml
+```
+
+Supported stack-local keys:
+
+```yaml
+profile: edge
+docker_network: edge
+traefik_url: http://localhost:9001
+```
+
+Resolution order is:
+
+1. global config defaults
+2. selected profile values, if any
+3. direct stack-local overrides
+
+So a stack can select `profile: edge` and still override just `traefik_url` locally.
 
 ## Cloudflare Token
 

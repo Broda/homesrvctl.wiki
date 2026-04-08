@@ -33,6 +33,7 @@ Initialize the default config:
 
 ```bash
 homesrvctl config init
+homesrvctl config show
 ```
 
 Then validate the local environment:
@@ -48,4 +49,13 @@ homesrvctl domain add example.com
 homesrvctl domain status example.com
 homesrvctl site init example.com
 homesrvctl up example.com
+homesrvctl doctor example.com
+```
+
+## Non-Default Routing Example
+
+```bash
+homesrvctl site init example.com --profile edge
+homesrvctl config show --stack example.com --json
+homesrvctl domain status example.com --json
 ```

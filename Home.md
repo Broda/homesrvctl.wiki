@@ -16,6 +16,7 @@
 - Scaffolds static sites plus Node and Python app directories
 - Starts and stops per-hostname Docker Compose stacks
 - Validates the local hosting environment and diagnoses stack routing
+- Supports stack-local routing overrides and named routing profiles
 
 ## Install
 
@@ -27,11 +28,13 @@ pip install homesrvctl
 
 ```bash
 homesrvctl config init
+homesrvctl config show --stack example.com --json
 homesrvctl domain add example.com
 homesrvctl domain status example.com
 homesrvctl site init example.com
 homesrvctl up example.com
 homesrvctl validate
+homesrvctl doctor example.com
 ```
 
 ## Notes
