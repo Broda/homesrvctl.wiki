@@ -78,7 +78,7 @@ for the zones you want `homesrvctl` to manage.
 
 ## Config Safety
 
-`homesrvctl cloudflared status` and `homesrvctl cloudflared config-test` now surface non-fatal warnings for risky ingress ordering, such as a broad wildcard rule that may shadow a later hostname rule.
+`homesrvctl cloudflared status` and `homesrvctl cloudflared config-test` now surface non-fatal warnings for risky ingress ordering, such as a broad wildcard rule that may shadow a later hostname rule or capture traffic intended for a narrower wildcard.
 
 ## Operator Model
 

@@ -21,7 +21,7 @@ homesrvctl domain remove example.com --dry-run
 - apex and wildcard DNS state
 - apex and wildcard ingress state
 - whether earlier ingress rules shadow the requested hostname
-- whether the current ingress file has non-fatal wildcard shadowing warnings that should be cleaned up
+- whether the current ingress file has non-fatal wildcard shadowing or wildcard-precedence warnings that should be cleaned up
 - the same ingress warnings are also surfaced by `homesrvctl doctor <hostname>`
 - whether the current state looks repairable by `homesrvctl`
 - routing context for the apex stack:
