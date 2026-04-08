@@ -77,3 +77,5 @@ Their generated `README.md` files now include explicit first-run guidance for `d
 The repo test suite also now checks that those generated files stay coherent across ports, healthchecks, and rendered template manifests as the scaffolds evolve.
 
 The generated Dockerfiles now also use more realistic defaults: the Node scaffold installs runtime dependencies during build, and the Python scaffold sets standard runtime environment flags before installing requirements.
+
+The generated `node` and `python` apps now also share a clearer runtime baseline: `GET /`, `GET /healthz`, documented environment-variable inputs, and explicit `405` responses for unsupported methods.
