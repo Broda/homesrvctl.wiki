@@ -67,7 +67,7 @@ homesrvctl app init www.example.com --template static
 homesrvctl up www.example.com
 ```
 
-This generates a simple nginx-backed static site with `html/index.html` and a generated `README.md`.
+This generates a simple nginx-backed static site with `html/index.html`, a placeholder `html/favicon.svg`, starter CSS and JS files under `html/assets/`, an `images` folder placeholder, and a generated `README.md`.
 
 ## Cloudflared Runtime Controls
 
