@@ -69,6 +69,15 @@ homesrvctl up www.example.com
 
 This generates a simple nginx-backed static site with `html/index.html`, a placeholder `html/favicon.svg`, starter CSS and JS files under `html/assets/`, an `images` folder placeholder, and a generated `README.md`.
 
+## Static Website + API Scaffold
+
+```bash
+homesrvctl app init portal.example.com --template static-api
+homesrvctl up portal.example.com
+```
+
+This generates a static frontend plus a small Python API behind the same hostname, with the API routed on `/api`.
+
 ## Cloudflared Runtime Controls
 
 ```bash
