@@ -25,9 +25,18 @@ The first dashboard is intentionally small. It shows:
 ## Controls
 
 - `r`: refresh immediately
+- `tab`, arrow keys, or `j`/`k`: move between sections
 - `q`: quit
 
 If `--refresh-seconds` is set above `0`, the dashboard also refreshes automatically on that interval.
+
+## Current Layout
+
+The dashboard now has:
+
+- a summary area for stacks, `cloudflared`, and validation
+- a focused detail pane for the currently selected section
+- a footer showing controls and refresh mode
 
 ## Design Notes
 
