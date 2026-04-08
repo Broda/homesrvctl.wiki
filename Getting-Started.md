@@ -75,3 +75,5 @@ The generated `node` and `python` app templates also include a basic container h
 Their generated `README.md` files now include explicit first-run guidance for `docker compose up --build`, checking container health, and when you actually need to create a `.env` override file.
 
 The repo test suite also now checks that those generated files stay coherent across ports, healthchecks, and rendered template manifests as the scaffolds evolve.
+
+The generated Dockerfiles now also use more realistic defaults: the Node scaffold installs runtime dependencies during build, and the Python scaffold sets standard runtime environment flags before installing requirements.
