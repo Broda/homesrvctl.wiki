@@ -80,6 +80,8 @@ for the zones you want `homesrvctl` to manage.
 
 `homesrvctl cloudflared status` and `homesrvctl cloudflared config-test` now surface non-fatal warnings for risky ingress ordering, such as a broad wildcard rule that may shadow a later hostname rule or capture traffic intended for a narrower wildcard. The warning text includes concrete remediation hints so you know whether to reorder, narrow, or remove the earlier rule.
 
+For `homesrvctl cloudflared status`, those warnings are advisory. If the runtime is active and the ingress file is still structurally valid, the command remains healthy while surfacing the warnings in both text and JSON output.
+
 ## Operator Model
 
 `homesrvctl` preserves this model:
