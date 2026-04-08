@@ -1,6 +1,6 @@
-# homesrvctl Wiki
+# Home Server Controller Wiki
 
-`homesrvctl` is a CLI for managing a home-server hosting platform built around Cloudflare Tunnel, Traefik, and Docker Compose.
+Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hosting platform built around Cloudflare Tunnel, Traefik, and Docker Compose.
 
 ## Start Here
 
@@ -41,6 +41,7 @@ homesrvctl cloudflared reload --dry-run
 
 ## Notes
 
+- The human-readable product name is `Home Server Controller`.
 - The published Python distribution name is `homesrvctl`.
 - The CLI command is also `homesrvctl`.
 - Tagged releases publish to TestPyPI first, then PyPI, then GitHub Releases.

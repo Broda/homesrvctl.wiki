@@ -2,6 +2,8 @@
 
 `homesrvctl tui` launches a terminal dashboard backed by the existing JSON command surface.
 
+The Textual app uses `Home Server Controller` as the human-readable title at the top of the screen.
+
 The current implementation is transitional. The project roadmap now treats Textual as the long-term implementation for `homesrvctl tui`, with the current curses-based dashboard kept only until the first Textual dashboard reaches parity.
 
 `homesrvctl tui` now launches the Textual app path. After upgrading, reinstall the package or refresh the local dev venv so the Textual dependency is available.
