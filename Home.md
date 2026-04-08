@@ -1,1 +1,41 @@
-Welcome to the homesrvctl wiki!
+# homesrvctl Wiki
+
+`homesrvctl` is a CLI for managing a home-server hosting platform built around Cloudflare Tunnel, Traefik, and Docker Compose.
+
+## Start Here
+
+- [[Getting-Started]]
+- [[Configuration]]
+- [[Domain-Workflow]]
+- [[Release-Process]]
+
+## What It Does
+
+- Manages apex and wildcard Cloudflare DNS records for hosted domains
+- Reconciles local `cloudflared` ingress entries
+- Scaffolds static sites plus Node and Python app directories
+- Starts and stops per-hostname Docker Compose stacks
+- Validates the local hosting environment and diagnoses stack routing
+
+## Install
+
+```bash
+pip install homesrvctl
+```
+
+## Core Commands
+
+```bash
+homesrvctl config init
+homesrvctl domain add example.com
+homesrvctl domain status example.com
+homesrvctl site init example.com
+homesrvctl up example.com
+homesrvctl validate
+```
+
+## Notes
+
+- The published Python distribution name is `homesrvctl`.
+- The CLI command is also `homesrvctl`.
+- Tagged releases publish to TestPyPI first, then PyPI, then GitHub Releases.

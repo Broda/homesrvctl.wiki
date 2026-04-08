@@ -1,0 +1,51 @@
+# Getting Started
+
+## Assumptions
+
+`homesrvctl` assumes:
+
+- Linux on the server
+- `cloudflared` is already installed and configured
+- `docker` and `docker compose` are already installed
+- Traefik is already working
+- a shared external Docker network such as `web` already exists
+- the Cloudflare Tunnel is locally managed and already functional
+
+## Install
+
+From PyPI:
+
+```bash
+pip install homesrvctl
+```
+
+From a local checkout:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+## First Run
+
+Initialize the default config:
+
+```bash
+homesrvctl config init
+```
+
+Then validate the local environment:
+
+```bash
+homesrvctl validate
+```
+
+## First Domain
+
+```bash
+homesrvctl domain add example.com
+homesrvctl domain status example.com
+homesrvctl site init example.com
+homesrvctl up example.com
+```
