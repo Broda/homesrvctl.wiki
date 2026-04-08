@@ -28,6 +28,7 @@ The first dashboard is intentionally small. It shows:
 - `r`: refresh immediately
 - `tab`, arrow keys, or `w`/`s`: move between sections
 - `a` / `d`: move between stacks when the stacks section is selected
+- `i`: run `homesrvctl site init <hostname>` for the selected stack
 - `g`: run `homesrvctl doctor <hostname>` for the selected stack
 - `u`: run `homesrvctl up <hostname>` for the selected stack
 - `t`: run `homesrvctl restart <hostname>` for the selected stack
