@@ -25,7 +25,7 @@ The first dashboard is intentionally small. It shows:
 ## Controls
 
 - `r`: refresh immediately
-- `tab`, arrow keys, or `j`/`k`: move between sections
+- `tab`, arrow keys, or `w`/`s`: move between sections
 - `q`: quit
 
 If `--refresh-seconds` is set above `0`, the dashboard also refreshes automatically on that interval.
