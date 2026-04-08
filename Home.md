@@ -35,6 +35,7 @@ homesrvctl site init example.com
 homesrvctl up example.com
 homesrvctl validate
 homesrvctl doctor example.com
+homesrvctl cloudflared reload --dry-run
 ```
 
 ## Notes

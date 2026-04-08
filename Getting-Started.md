@@ -59,3 +59,13 @@ homesrvctl site init example.com --profile edge
 homesrvctl config show --stack example.com --json
 homesrvctl domain status example.com --json
 ```
+
+## Cloudflared Runtime Controls
+
+```bash
+homesrvctl cloudflared status
+homesrvctl cloudflared config-test
+homesrvctl cloudflared reload --dry-run
+```
+
+`reload` is only available when the detected runtime exposes a safe reload command.
