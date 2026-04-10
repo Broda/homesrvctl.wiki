@@ -92,7 +92,7 @@ That means `cloudflared` credentials matter for more than runtime startup now. I
 credentials-file: /etc/cloudflared/<tunnel-id>.json
 ```
 
-and that JSON includes `AccountTag`, `homesrvctl` can inspect tunnel metadata through the Cloudflare API without relying only on `cloudflared tunnel info`.
+and that JSON includes `AccountTag`, `homesrvctl` can inspect tunnel metadata through the Cloudflare API without relying on `cloudflared tunnel info`.
 
 ## Config Safety
 

@@ -25,14 +25,12 @@ homesrvctl tunnel status --json
 1. UUID in `tunnel_name`
 2. UUID in the local `cloudflared` config `tunnel:` field
 3. Cloudflare API lookup using account context derived from the local `cloudflared` credentials file
-4. CLI fallback where older flows still need it
 
 Typical `resolution_source` values:
 
 - `config:tunnel_name`
 - `cloudflared-config:tunnel`
 - `credentials+api`
-- `cloudflared-cli`
 
 ## API Context
 
