@@ -44,6 +44,8 @@ and that credentials JSON must include `AccountTag`.
 
 The Cloudflare API token also needs permission to read the relevant Cloudflare Tunnel in the owning account.
 
+Tunnel resolution is explicit now: local UUID in `tunnel_name` or the local `cloudflared` config first, then account-scoped API lookup when credentials context exists. There is no `cloudflared tunnel info` fallback.
+
 ## When To Use It
 
 Use `tunnel status` when:
