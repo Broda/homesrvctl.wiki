@@ -46,6 +46,7 @@ Focused tools can launch:
 
 - `config show`
 - `config init`
+- `tunnel status`
 - `cloudflared status`
 - `cloudflared config-test`
 - `cloudflared logs`
