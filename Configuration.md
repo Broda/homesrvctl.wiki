@@ -76,6 +76,24 @@ The token should have at least:
 
 for the zones you want `homesrvctl` to manage.
 
+If you want API-backed tunnel inspection via `homesrvctl tunnel status`, and the newer API-backed tunnel-resolution fallbacks used by `domain` and `validate`, the token also needs permission to read the relevant Cloudflare Tunnel in the owning account.
+
+## Tunnel Resolution Context
+
+`homesrvctl` now resolves the configured tunnel in this order:
+
+1. direct UUID in `tunnel_name`
+2. UUID stored in the local `cloudflared` config `tunnel:` field
+3. account-scoped Cloudflare API lookup when the local `cloudflared` config points at a credentials file whose JSON contains `AccountTag`
+
+That means `cloudflared` credentials matter for more than runtime startup now. If the local config contains:
+
+```yaml
+credentials-file: /etc/cloudflared/<tunnel-id>.json
+```
+
+and that JSON includes `AccountTag`, `homesrvctl` can inspect tunnel metadata through the Cloudflare API without relying only on `cloudflared tunnel info`.
+
 ## Config Safety
 
 `homesrvctl cloudflared status` and `homesrvctl cloudflared config-test` now surface non-fatal warnings for risky ingress ordering, such as a broad wildcard rule that may shadow a later hostname rule or capture traffic intended for a narrower wildcard. The warning text includes concrete remediation hints so you know whether to reorder, narrow, or remove the earlier rule.

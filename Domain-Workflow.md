@@ -18,6 +18,7 @@ homesrvctl domain remove example.com --dry-run
 ## What `domain status` Reports
 
 - expected tunnel target
+- the resolved tunnel target used to compute that expected CNAME
 - apex and wildcard DNS state
 - apex and wildcard ingress state
 - whether earlier ingress rules shadow the requested hostname
@@ -49,9 +50,12 @@ That routing context is useful when a stack is using:
 ## Useful Adjacent Commands
 
 ```bash
+homesrvctl tunnel status
 homesrvctl config show --stack example.com --json
 homesrvctl cloudflared status
 homesrvctl cloudflared config-test
 homesrvctl cloudflared logs
 homesrvctl doctor example.com
 ```
+
+`homesrvctl tunnel status` is useful when `domain status` shows the right DNS shape but you need to confirm which Cloudflare Tunnel UUID the CLI is currently resolving and whether API-backed tunnel inspection is available.

@@ -6,6 +6,7 @@ Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hostin
 
 - [[Getting-Started]]
 - [[Terminal-Dashboard]]
+- [[Tunnel-Inspection]]
 - [[Configuration]]
 - [[Domain-Workflow]]
 - [[Release-Process]]
@@ -14,10 +15,12 @@ Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hostin
 
 - Manages apex and wildcard Cloudflare DNS records for hosted domains
 - Reconciles local `cloudflared` ingress entries
-- Scaffolds static sites plus Node and Python app directories
+- Inspects the configured Cloudflare Tunnel reference and resolved tunnel UUID
+- Scaffolds static sites plus static-api, Jekyll, Node, and Python app directories
 - Starts and stops per-hostname Docker Compose stacks
 - Validates the local hosting environment and diagnoses stack routing
 - Supports stack-local routing overrides and named routing profiles
+- Exposes an operational Textual TUI with keyboard and mouse support
 
 ## Install
 
@@ -30,6 +33,7 @@ pip install homesrvctl
 ```bash
 homesrvctl config init
 homesrvctl config show --stack example.com --json
+homesrvctl tunnel status
 homesrvctl domain add example.com
 homesrvctl domain status example.com
 homesrvctl site init example.com

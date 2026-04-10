@@ -40,7 +40,10 @@ Then validate the local environment:
 
 ```bash
 homesrvctl validate
+homesrvctl tunnel status
 ```
+
+`tunnel status` is the fastest way to confirm which tunnel UUID `homesrvctl` is actually using and whether account-scoped Cloudflare API tunnel inspection is available from the local `cloudflared` credentials.
 
 ## First Domain
 
@@ -81,12 +84,14 @@ This generates a static frontend plus a small Python API behind the same hostnam
 ## Cloudflared Runtime Controls
 
 ```bash
+homesrvctl tunnel status
 homesrvctl cloudflared status
 homesrvctl cloudflared config-test
 homesrvctl cloudflared reload --dry-run
 ```
 
 `reload` is only available when the detected runtime exposes a safe reload command.
+See [[Tunnel-Inspection]] for tunnel resolution details and API-backed tunnel status behavior.
 
 ## Terminal Dashboard
 
@@ -94,6 +99,14 @@ homesrvctl cloudflared reload --dry-run
 homesrvctl tui
 ```
 
-This opens a read-only terminal dashboard with stack summary, `cloudflared` status, and validation summary.
+This opens the current Textual terminal dashboard for stack, tool, and validation inspection plus guided operations.
+
+The current Textual dashboard is operational rather than read-only. It includes:
+
+- stack and tool summary cards
+- a unified `Tools` / `Stacks` control pane
+- focused detail plus cached last-action results
+- guided stack and tool actions
+- keyboard and mouse support
 
 See [[Terminal-Dashboard]] for details.
