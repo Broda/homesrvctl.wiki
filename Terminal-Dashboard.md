@@ -30,6 +30,19 @@ The current Textual TUI includes:
 
 ## Supported Actions
 
+Global creation flows can launch from anywhere in the dashboard:
+
+- `b` or `Create` for new stack scaffolding
+- `d` or `Onboard Domain` for apex-domain onboarding
+
+The global domain-onboarding flow prompts for:
+
+- apex domain entry
+- optional dry-run selection
+- optional automatic `cloudflared` restart selection
+
+When the requested domain does not yet map to a local stack row, the dashboard reuses the `Tunnel` detail pane to keep the last `domain add` result and follow-up `domain status` visible.
+
 Focused stacks can launch:
 
 - `site init`
@@ -59,6 +72,8 @@ Focused tools can launch:
 Keyboard:
 
 - `w` / `s` or arrow keys move through the control pane
+- `b` starts the global stack-creation flow
+- `d` starts the global domain-onboarding flow
 - `r` refreshes the dashboard
 - `Enter` or `o` opens the guided menu for the focused item when applicable
 - `q` quits

@@ -9,6 +9,23 @@ homesrvctl domain repair example.com --dry-run
 homesrvctl domain remove example.com --dry-run
 ```
 
+## TUI Onboarding
+
+`homesrvctl tui` now supports domain onboarding as a first-class flow instead of only as an action on an already focused apex stack.
+
+From the dashboard:
+
+- press `d`, or
+- click `Onboard Domain` in the detail button strip
+
+The guided flow still runs the shipped `domain add` command underneath. It prompts for:
+
+- bare apex domain
+- whether to use `--dry-run`
+- whether to use `--restart-cloudflared`
+
+If the domain does not yet correspond to a scaffolded local stack, the dashboard keeps the resulting `domain add` result and follow-up `domain status` visible from the `Tunnel` detail pane so you can verify DNS and ingress state without dropping back to the CLI.
+
 ## What `domain add` Does
 
 - Upserts apex and wildcard DNS records through the Cloudflare API
