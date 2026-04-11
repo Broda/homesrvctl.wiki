@@ -67,6 +67,29 @@ Focused tools can launch:
 - `cloudflared restart`
 - validation refresh
 
+## Creation Boundary
+
+The current TUI should be treated as fully functional for common local onboarding when it lets an operator:
+
+- create a static site stack
+- create an app stack from a shipped template
+- onboard an apex domain
+- inspect resulting routing and domain state
+- run first `up`, `doctor`, `domain repair`, and similar verification actions
+
+Some inputs still remain intentionally CLI-first:
+
+- stack scaffold `--dry-run`
+- explicit scaffold `--force` as an up-front prompt, though the TUI does surface overwrite confirmation after a conflicting scaffold run
+
+Some broader workflows remain intentionally out of scope:
+
+- bulk or multi-site creation
+- remote creation against another host
+- generalized form-style config editing
+
+The TUI is still layered over the existing CLI instead of becoming a separate form-builder product.
+
 ## Interaction Model
 
 Keyboard:

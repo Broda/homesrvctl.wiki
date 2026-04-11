@@ -20,7 +20,7 @@ Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hostin
 - Starts and stops per-hostname Docker Compose stacks
 - Validates the local hosting environment and diagnoses stack routing
 - Supports stack-local routing overrides and named routing profiles
-- Exposes an operational Textual TUI with keyboard and mouse support, global stack creation, and global apex-domain onboarding
+- Exposes an operational Textual TUI with keyboard and mouse support plus the common local creation flows: stack scaffolding, apex-domain onboarding, and first-run verification
 
 ## Install
 
