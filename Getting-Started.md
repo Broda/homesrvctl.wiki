@@ -69,6 +69,7 @@ homesrvctl cloudflared setup
 
 `cloudflared setup` prints exact migration or systemd override commands when the configured path and active runtime do not match.
 The first-class setup model uses `/srv/homesrvctl/cloudflared`, a dedicated `homesrvctl` Unix group, and secret tunnel credentials that stay non-public while remaining group-readable for operators.
+In that shared-group model, `/srv/homesrvctl/cloudflared/config.yml` is intended to be group-writable for trusted operators so ingress mutations can succeed without root, while the credentials JSON should remain non-public.
 
 Then validate the local environment:
 

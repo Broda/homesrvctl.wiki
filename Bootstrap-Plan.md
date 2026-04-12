@@ -57,6 +57,7 @@ It does not yet wire the `cloudflared` service or finish the final config/servic
 - enable the `cloudflared` service
 
 It expects the tunnel credentials to already exist locally, typically from `bootstrap tunnel` or an earlier local `cloudflared` setup.
+In the supported shared-group model, the shared config file is group-writable for trusted operators while the tunnel credentials JSON remains non-public.
 
 `bootstrap validate` is the final shipped bootstrap-readiness slice. It can:
 
