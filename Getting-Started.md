@@ -13,6 +13,15 @@
 
 That is the current shipped model. On a fresh Raspberry Pi today, installing `homesrvctl` gives you management and inspection for an already-built platform. It does not yet provision Docker, Traefik, `cloudflared`, or the first tunnel for you.
 
+The first shipped bootstrap slice is now:
+
+```bash
+homesrvctl bootstrap assess
+homesrvctl bootstrap assess --json
+```
+
+That command is non-mutating. It reports whether the host looks `fresh`, `partial`, `ready`, or `unsupported` relative to the first Debian-family Raspberry Pi bootstrap target.
+
 ## Install
 
 From PyPI:
@@ -100,6 +109,7 @@ This generates a static frontend plus a small Python API behind the same hostnam
 homesrvctl tunnel status
 homesrvctl cloudflared status
 homesrvctl cloudflared setup
+homesrvctl bootstrap assess
 homesrvctl cloudflared config-test
 homesrvctl cloudflared reload --dry-run
 ```

@@ -1,6 +1,24 @@
 # Bootstrap Plan
 
-This page describes the planned long-term direction for turning `homesrvctl` into a fresh-host bootstrap tool. It is roadmap guidance, not shipped behavior.
+This page describes the shipped first bootstrap slice plus the planned long-term direction for turning `homesrvctl` into a fresh-host bootstrap tool.
+
+## Current Shipped Slice
+
+The first shipped bootstrap slice is:
+
+```bash
+homesrvctl bootstrap assess
+homesrvctl bootstrap assess --json
+```
+
+This command is non-mutating. It reports whether the current host looks:
+
+- `fresh`
+- `partial`
+- `ready`
+- `unsupported`
+
+relative to the first bootstrap target for Debian-family Raspberry Pi hosts.
 
 ## Current Reality
 

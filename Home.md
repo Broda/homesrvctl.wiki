@@ -35,6 +35,7 @@ pip install homesrvctl
 ```bash
 homesrvctl config init
 homesrvctl config show --stack example.com --json
+homesrvctl bootstrap assess
 homesrvctl tunnel status
 homesrvctl domain add example.com
 homesrvctl domain status example.com
@@ -53,5 +54,6 @@ homesrvctl cloudflared reload --dry-run
 - The CLI command is also `homesrvctl`.
 - New starter configs default `cloudflared_config` to `/srv/homesrvctl/cloudflared/config.yml`, while existing installs keep honoring their configured path.
 - The first-class `cloudflared` setup model now uses a dedicated `homesrvctl` group so secret tunnel credentials can stay non-public while remaining readable to trusted operators.
-- The long-term roadmap now targets a fresh-host bootstrap workflow for Debian-family Raspberry Pi systems, but that bootstrap path is not shipped yet.
+- `homesrvctl bootstrap assess` is now shipped as a non-mutating first bootstrap slice for Debian-family Raspberry Pi hosts.
+- The mutating fresh-host bootstrap flow remains roadmap work.
 - Tagged releases publish to TestPyPI first, then PyPI, then GitHub Releases.
