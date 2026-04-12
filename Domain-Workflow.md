@@ -11,20 +11,14 @@ homesrvctl domain remove example.com --dry-run
 
 ## TUI Onboarding
 
-`homesrvctl tui` now supports domain onboarding as a first-class flow instead of only as an action on an already focused apex stack.
+`homesrvctl tui` still supports domain onboarding, but the current shipped path is tied to stack creation and focused apex stacks rather than a separate top-level onboarding prompt.
 
-From the dashboard:
+Current TUI paths:
 
-- press `d`, or
-- click `Onboard Domain` in the detail button strip
+- press `b` or click `Create`, enter a bare apex hostname such as `example.com`, and the create flow will auto-run `domain add --restart-cloudflared` before scaffold creation
+- focus an existing apex stack and use the stack action menu, or the direct hotkeys `n`, `p`, and `m`, for `domain add`, `domain repair`, and `domain remove`
 
-The guided flow still runs the shipped `domain add` command underneath. It prompts for:
-
-- bare apex domain
-- whether to use `--dry-run`
-- whether to use `--restart-cloudflared`
-
-If the domain does not yet correspond to a scaffolded local stack, the dashboard keeps the resulting `domain add` result and follow-up `domain status` visible from the `Tunnel` detail pane so you can verify DNS and ingress state without dropping back to the CLI.
+There is no longer a standalone `Onboard Domain` entry in the detail-button strip.
 
 ## What `domain add` Does
 
@@ -79,6 +73,7 @@ That setup flow gives you the exact migration or override commands to repair the
 - removes apex and wildcard DNS records
 - removes matching ingress entries
 - supports `--dry-run`
+- can optionally restart `cloudflared` with `--restart-cloudflared`
 
 ## Useful Adjacent Commands
 

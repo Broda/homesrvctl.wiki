@@ -30,6 +30,8 @@ Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hostin
 pip install homesrvctl
 ```
 
+Running `homesrvctl` with no arguments launches the same Textual dashboard as `homesrvctl tui`.
+
 ## Core Commands
 
 ```bash

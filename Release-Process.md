@@ -8,7 +8,7 @@
 
 ## Tagged Release Flow
 
-For a new tag such as `v0.2.0`, GitHub Actions will:
+For a new tag such as `vX.Y.Z`, GitHub Actions will:
 
 1. run the shared Python checks workflow
 2. verify the tag matches `project.version`

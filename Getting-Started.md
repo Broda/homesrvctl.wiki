@@ -94,6 +94,8 @@ homesrvctl up example.com
 homesrvctl doctor example.com
 ```
 
+In the TUI, press `b` for the guided `Create` flow. If you enter a bare hostname such as `example.com`, the current shipped flow auto-runs `domain add --restart-cloudflared` before scaffold creation.
+
 ## Non-Default Routing Example
 
 ```bash
