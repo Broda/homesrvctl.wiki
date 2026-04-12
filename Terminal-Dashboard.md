@@ -103,6 +103,16 @@ The current privilege model is explicit:
 - the TUI can print exact `sudo` commands and systemd override content
 - the TUI does not prompt for a password or run `sudo` for you
 
+## Detail Pane Readability
+
+Recent polish also tightened the operator-facing detail copy:
+
+- stack detail now shows `compose file: exists` or `does not exist`
+- effective config shows `has local config: yes/no`
+- domain detail shows `repairable` as `N/A`, `Yes`, or `No`
+- domain detail shows `manual fix required: yes/no`
+- DNS and ingress sections now render in bordered table layouts so hostname, match state, target, and detail scan more quickly
+
 ## Interaction Model
 
 Keyboard:
