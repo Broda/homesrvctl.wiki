@@ -13,6 +13,8 @@ sudo homesrvctl bootstrap runtime
 homesrvctl bootstrap runtime --dry-run --json
 homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
 homesrvctl bootstrap tunnel --account-id <cloudflare-account-id> --json
+sudo homesrvctl bootstrap wiring
+homesrvctl bootstrap wiring --dry-run --json
 ```
 
 `bootstrap assess` is non-mutating. It reports whether the current host looks:
@@ -43,6 +45,17 @@ It does not yet install packages, create the shared host layout, or wire the `cl
 
 It does not yet wire the `cloudflared` service or finish the final config/service convergence story.
 
+`bootstrap wiring` is the shared-group cloudflared convergence slice. It can:
+
+- create the main config when it is still missing
+- normalize `cloudflared_config` to `/srv/homesrvctl/cloudflared/config.yml`
+- migrate local tunnel credentials into the shared config directory
+- write the shared cloudflared config
+- install the required systemd unit or override
+- enable the `cloudflared` service
+
+It expects the tunnel credentials to already exist locally, typically from `bootstrap tunnel` or an earlier local `cloudflared` setup.
+
 ## Current Reality
 
 Today, `homesrvctl` assumes the hosting platform already exists:
@@ -52,7 +65,7 @@ Today, `homesrvctl` assumes the hosting platform already exists:
 - `cloudflared` is already installed and configured
 - a Cloudflare Tunnel already exists and is locally usable
 
-On a fresh Raspberry Pi, `homesrvctl` currently provides assessment, host runtime bootstrap, Cloudflare tunnel provisioning, setup guidance, domain lifecycle management, stack scaffolding, and operational controls for a partially converged platform. It does not provision the full platform from scratch yet.
+On a fresh Raspberry Pi, `homesrvctl` currently provides assessment, host runtime bootstrap, Cloudflare tunnel provisioning, shared-group cloudflared wiring, setup guidance, domain lifecycle management, stack scaffolding, and operational controls for a partially converged platform. It does not provision the full platform from scratch yet.
 
 ## Planned First Target
 

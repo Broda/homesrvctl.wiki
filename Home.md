@@ -38,6 +38,7 @@ homesrvctl config show --stack example.com --json
 homesrvctl bootstrap assess
 sudo homesrvctl bootstrap runtime
 homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
+sudo homesrvctl bootstrap wiring
 homesrvctl tunnel status
 homesrvctl domain add example.com
 homesrvctl domain status example.com
@@ -59,5 +60,6 @@ homesrvctl cloudflared reload --dry-run
 - `homesrvctl bootstrap assess` is now shipped as the non-mutating first bootstrap slice for Debian-family Raspberry Pi hosts.
 - `homesrvctl bootstrap runtime` is now shipped as the host-baseline bootstrap slice for Docker, `cloudflared`, the shared directories/groups, the external Docker network, and baseline Traefik.
 - `homesrvctl bootstrap tunnel` is now shipped as the first mutating bootstrap slice for Cloudflare tunnel provisioning and local bootstrap material writing.
-- Cloudflared service wiring remains a later bootstrap milestone.
+- `homesrvctl bootstrap wiring` is now shipped as the shared-group cloudflared config and service convergence slice.
+- Final end-to-end bootstrap validation remains the next milestone.
 - Tagged releases publish to TestPyPI first, then PyPI, then GitHub Releases.
