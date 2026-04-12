@@ -45,6 +45,7 @@ homesrvctl cloudflared setup
 ```
 
 `cloudflared setup` prints exact migration or systemd override commands when the configured path and active runtime do not match.
+The first-class setup model uses `/srv/homesrvctl/cloudflared`, a dedicated `homesrvctl` Unix group, and secret tunnel credentials that stay non-public while remaining group-readable for operators.
 
 Then validate the local environment:
 
@@ -53,7 +54,7 @@ homesrvctl validate
 homesrvctl tunnel status
 ```
 
-`tunnel status` is the fastest way to confirm which tunnel UUID `homesrvctl` is actually using and whether account-scoped Cloudflare API tunnel inspection is available from the local `cloudflared` credentials.
+`tunnel status` is the fastest way to confirm which tunnel UUID `homesrvctl` is actually using and whether account-scoped Cloudflare API tunnel inspection is available from the local `cloudflared` credentials. If those credentials are intentionally root-only, the command now reports that as a local account-inspection limitation rather than a tunnel failure.
 
 ## First Domain
 

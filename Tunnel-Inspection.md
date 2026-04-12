@@ -42,6 +42,8 @@ credentials-file: /etc/cloudflared/<tunnel-id>.json
 
 and that credentials JSON must include `AccountTag`.
 
+That JSON is secret material. The supported unprivileged operator model is to keep it non-public and grant read access through the dedicated `homesrvctl` group rather than making it world-readable.
+
 The Cloudflare API token also needs permission to read the relevant Cloudflare Tunnel in the owning account.
 
 Tunnel resolution is explicit now: local UUID in `tunnel_name` or the local `cloudflared` config first, then account-scoped API lookup when credentials context exists. There is no `cloudflared tunnel info` fallback.
@@ -65,3 +67,5 @@ homesrvctl cloudflared config-test
 ```
 
 Those commands now reuse the same broader tunnel-resolution model where local credentials and API context are available.
+
+If the current user cannot read the tunnel credentials JSON, `tunnel status` now keeps the resolved tunnel healthy and reports account inspection as unavailable from the current user, with a pointer to `homesrvctl cloudflared setup` for shared-group guidance.

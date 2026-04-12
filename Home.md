@@ -50,4 +50,5 @@ homesrvctl cloudflared reload --dry-run
 - The published Python distribution name is `homesrvctl`.
 - The CLI command is also `homesrvctl`.
 - New starter configs default `cloudflared_config` to `/srv/homesrvctl/cloudflared/config.yml`, while existing installs keep honoring their configured path.
+- The first-class `cloudflared` setup model now uses a dedicated `homesrvctl` group so secret tunnel credentials can stay non-public while remaining readable to trusted operators.
 - Tagged releases publish to TestPyPI first, then PyPI, then GitHub Releases.

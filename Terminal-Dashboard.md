@@ -93,14 +93,14 @@ The TUI is still layered over the existing CLI instead of becoming a separate fo
 
 ## Cloudflared Setup Repair
 
-When the focused `Cloudflared` tool detects that the configured ingress file is not writable or does not match the active systemd `--config` path, the detail pane now surfaces that setup state directly.
+When the focused `Cloudflared` tool detects that the configured ingress file is not writable, the tunnel credentials JSON is not readable from the current user, or the active systemd `--config` path does not match, the detail pane now surfaces that setup state directly.
 
 The tool pane also exposes a `Fix Setup` action. That runs `homesrvctl cloudflared setup` underneath and keeps the generated repair commands visible in the dashboard.
 
 The current privilege model is explicit:
 
 - the TUI can assess and explain the problem
-- the TUI can print exact `sudo` commands and systemd override content
+- the TUI can print exact shared-group migration commands and systemd override content
 - the TUI does not prompt for a password or run `sudo` for you
 
 ## Detail Pane Readability

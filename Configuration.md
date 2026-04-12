@@ -29,6 +29,17 @@ profiles: {}
 
 Existing installs remain non-breaking. If your config already points at `/etc/cloudflared/config.yml` or another explicit path, `homesrvctl` continues to honor that configured value exactly.
 
+The first-class shared setup model uses:
+
+- config: `/srv/homesrvctl/cloudflared/config.yml`
+- tunnel credentials JSON: `/srv/homesrvctl/cloudflared/<tunnel-id>.json`
+- ownership: `root:homesrvctl`
+- permissions:
+  - directory `750`
+  - files `640`
+
+The tunnel credentials JSON is secret material. It should not be world-readable. If you want unprivileged `homesrvctl` tunnel inspection, grant access through the `homesrvctl` group instead of broad file permissions.
+
 ## Optional Routing Profiles
 
 You can define named routing profiles in the main config:
@@ -104,8 +115,8 @@ For `homesrvctl cloudflared status`, those warnings are advisory. If the runtime
 
 `homesrvctl` now also treats config ownership and runtime alignment as first-class setup concerns:
 
-- `homesrvctl cloudflared status` reports whether the configured `cloudflared_config` path exists, is writable by the current user, and is aligned with the active runtime
-- `homesrvctl cloudflared setup` prints exact next-step commands when a systemd override or config migration is needed
+- `homesrvctl cloudflared status` reports whether the configured `cloudflared_config` path exists, is writable by the current user, whether the tunnel credentials JSON is readable, and whether the active runtime is aligned with the configured path
+- `homesrvctl cloudflared setup` prints exact shared-group migration commands when a systemd override or config / credentials migration is needed
 - `homesrvctl` does not prompt for `sudo` inside the CLI or TUI; it prints the exact privileged commands for you to run manually
 
 For systemd-managed setups, the critical rule is simple: `homesrvctl` must be updating the same ingress file the active `cloudflared` service is actually running with. If those paths diverge, domain mutation commands now fail early instead of making partial DNS-only changes.
