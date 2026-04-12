@@ -36,6 +36,16 @@ homesrvctl config init
 homesrvctl config show
 ```
 
+New starter configs default `cloudflared_config` to `/srv/homesrvctl/cloudflared/config.yml`.
+If your host already runs `cloudflared` from another path such as `/etc/cloudflared/config.yml`, that is fine, but you should check alignment before your first domain mutation:
+
+```bash
+homesrvctl cloudflared status
+homesrvctl cloudflared setup
+```
+
+`cloudflared setup` prints exact migration or systemd override commands when the configured path and active runtime do not match.
+
 Then validate the local environment:
 
 ```bash
@@ -86,6 +96,7 @@ This generates a static frontend plus a small Python API behind the same hostnam
 ```bash
 homesrvctl tunnel status
 homesrvctl cloudflared status
+homesrvctl cloudflared setup
 homesrvctl cloudflared config-test
 homesrvctl cloudflared reload --dry-run
 ```

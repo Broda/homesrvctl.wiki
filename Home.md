@@ -40,6 +40,7 @@ homesrvctl site init example.com
 homesrvctl up example.com
 homesrvctl validate
 homesrvctl doctor example.com
+homesrvctl cloudflared setup
 homesrvctl cloudflared reload --dry-run
 ```
 
@@ -48,4 +49,5 @@ homesrvctl cloudflared reload --dry-run
 - The human-readable product name is `Home Server Controller`.
 - The published Python distribution name is `homesrvctl`.
 - The CLI command is also `homesrvctl`.
+- New starter configs default `cloudflared_config` to `/srv/homesrvctl/cloudflared/config.yml`, while existing installs keep honoring their configured path.
 - Tagged releases publish to TestPyPI first, then PyPI, then GitHub Releases.

@@ -61,6 +61,7 @@ Focused tools can launch:
 - `config init`
 - `tunnel status`
 - `cloudflared status`
+- `cloudflared setup`
 - `cloudflared config-test`
 - `cloudflared logs`
 - `cloudflared reload`
@@ -89,6 +90,18 @@ Some broader workflows remain intentionally out of scope:
 - generalized form-style config editing
 
 The TUI is still layered over the existing CLI instead of becoming a separate form-builder product.
+
+## Cloudflared Setup Repair
+
+When the focused `Cloudflared` tool detects that the configured ingress file is not writable or does not match the active systemd `--config` path, the detail pane now surfaces that setup state directly.
+
+The tool pane also exposes a `Fix Setup` action. That runs `homesrvctl cloudflared setup` underneath and keeps the generated repair commands visible in the dashboard.
+
+The current privilege model is explicit:
+
+- the TUI can assess and explain the problem
+- the TUI can print exact `sudo` commands and systemd override content
+- the TUI does not prompt for a password or run `sudo` for you
 
 ## Interaction Model
 

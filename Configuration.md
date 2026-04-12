@@ -22,10 +22,12 @@ tunnel_name: homesrvctl-tunnel
 sites_root: /srv/homesrvctl/sites
 docker_network: web
 traefik_url: http://localhost:8081
-cloudflared_config: /etc/cloudflared/config.yml
+cloudflared_config: /srv/homesrvctl/cloudflared/config.yml
 cloudflare_api_token: ""
 profiles: {}
 ```
+
+Existing installs remain non-breaking. If your config already points at `/etc/cloudflared/config.yml` or another explicit path, `homesrvctl` continues to honor that configured value exactly.
 
 ## Optional Routing Profiles
 
@@ -99,6 +101,14 @@ and that JSON includes `AccountTag`, `homesrvctl` can inspect tunnel metadata th
 `homesrvctl cloudflared status` and `homesrvctl cloudflared config-test` now surface non-fatal warnings for risky ingress ordering, such as a broad wildcard rule that may shadow a later hostname rule or capture traffic intended for a narrower wildcard. The warning text includes concrete remediation hints so you know whether to reorder, narrow, or remove the earlier rule.
 
 For `homesrvctl cloudflared status`, those warnings are advisory. If the runtime is active and the ingress file is still structurally valid, the command remains healthy while surfacing the warnings in both text and JSON output.
+
+`homesrvctl` now also treats config ownership and runtime alignment as first-class setup concerns:
+
+- `homesrvctl cloudflared status` reports whether the configured `cloudflared_config` path exists, is writable by the current user, and is aligned with the active runtime
+- `homesrvctl cloudflared setup` prints exact next-step commands when a systemd override or config migration is needed
+- `homesrvctl` does not prompt for `sudo` inside the CLI or TUI; it prints the exact privileged commands for you to run manually
+
+For systemd-managed setups, the critical rule is simple: `homesrvctl` must be updating the same ingress file the active `cloudflared` service is actually running with. If those paths diverge, domain mutation commands now fail early instead of making partial DNS-only changes.
 
 ## Operator Model
 

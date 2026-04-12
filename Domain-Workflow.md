@@ -31,6 +31,7 @@ If the domain does not yet correspond to a scaffolded local stack, the dashboard
 - Upserts apex and wildcard DNS records through the Cloudflare API
 - Reconciles matching apex and wildcard `cloudflared` ingress entries
 - Can optionally restart `cloudflared` with `--restart-cloudflared`
+- Fails before DNS changes if `homesrvctl` cannot safely update the active ingress config from the current setup
 
 ## What `domain status` Reports
 
@@ -57,6 +58,21 @@ That routing context is useful when a stack is using:
 ## What `domain repair` Does
 
 `domain repair` converges stale or partial domain state to the expected DNS and ingress configuration.
+
+Before mutating anything, `domain add`, `domain repair`, and `domain remove` now check whether:
+
+- the configured `cloudflared` config path exists
+- that path is writable by the current user
+- an active systemd `cloudflared` service is pointed at the same config file
+
+If any of those checks fail, run:
+
+```bash
+homesrvctl cloudflared status
+homesrvctl cloudflared setup
+```
+
+That setup flow gives you the exact migration or override commands to repair the local `cloudflared` ownership/alignment model before retrying the domain mutation.
 
 ## What `domain remove` Does
 
