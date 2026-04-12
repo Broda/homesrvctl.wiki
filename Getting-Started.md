@@ -21,6 +21,7 @@ homesrvctl bootstrap assess --json
 sudo homesrvctl bootstrap runtime
 homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
 sudo homesrvctl bootstrap wiring
+homesrvctl bootstrap validate
 ```
 
 `bootstrap assess` is non-mutating. It reports whether the host looks `fresh`, `partial`, `ready`, or `unsupported` relative to the first Debian-family Raspberry Pi bootstrap target.
@@ -30,6 +31,8 @@ sudo homesrvctl bootstrap wiring
 `bootstrap tunnel` is the first mutating bootstrap slice. It creates the shared Cloudflare tunnel when needed, writes local bootstrap tunnel material, and updates the main config to the resolved tunnel UUID. It does not install packages or wire the `cloudflared` service yet.
 
 `bootstrap wiring` is the shared-group cloudflared convergence slice. It normalizes the config path to `/srv/homesrvctl/cloudflared/config.yml`, migrates tunnel credentials into the shared directory, installs the required systemd unit or override, and enables the `cloudflared` service.
+
+`bootstrap validate` is the final shipped bootstrap check. It composes bootstrap assessment, host validation, tunnel resolution, and shared-group `cloudflared` setup readiness into one explicit `ready`, `not_ready`, or `unsupported` result for the current host.
 
 ## Install
 

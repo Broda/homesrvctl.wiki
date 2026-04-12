@@ -15,6 +15,8 @@ homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
 homesrvctl bootstrap tunnel --account-id <cloudflare-account-id> --json
 sudo homesrvctl bootstrap wiring
 homesrvctl bootstrap wiring --dry-run --json
+homesrvctl bootstrap validate
+homesrvctl bootstrap validate --json
 ```
 
 `bootstrap assess` is non-mutating. It reports whether the current host looks:
@@ -56,6 +58,14 @@ It does not yet wire the `cloudflared` service or finish the final config/servic
 
 It expects the tunnel credentials to already exist locally, typically from `bootstrap tunnel` or an earlier local `cloudflared` setup.
 
+`bootstrap validate` is the final shipped bootstrap-readiness slice. It can:
+
+- reuse the existing bootstrap assessment as the host-support baseline
+- run the existing `validate` host checks
+- confirm tunnel resolution through the configured tunnel reference
+- require a fully `ready` shared-group `cloudflared` setup, not just `partial`
+- report one explicit result for the current host: `ready`, `not_ready`, or `unsupported`
+
 ## Current Reality
 
 Today, `homesrvctl` assumes the hosting platform already exists:
@@ -65,7 +75,7 @@ Today, `homesrvctl` assumes the hosting platform already exists:
 - `cloudflared` is already installed and configured
 - a Cloudflare Tunnel already exists and is locally usable
 
-On a fresh Raspberry Pi, `homesrvctl` currently provides assessment, host runtime bootstrap, Cloudflare tunnel provisioning, shared-group cloudflared wiring, setup guidance, domain lifecycle management, stack scaffolding, and operational controls for a partially converged platform. It does not provision the full platform from scratch yet.
+On a fresh Raspberry Pi, `homesrvctl` currently provides assessment, host runtime bootstrap, Cloudflare tunnel provisioning, shared-group cloudflared wiring, final baseline validation, setup guidance, domain lifecycle management, stack scaffolding, and operational controls for a partially converged platform. It does not provision the full platform from scratch yet.
 
 ## Planned First Target
 
