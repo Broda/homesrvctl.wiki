@@ -1,10 +1,14 @@
 # Terminal Dashboard
 
-`homesrvctl tui` launches the current Textual terminal dashboard.
+`homesrvctl` with no arguments, and `homesrvctl tui`, both launch the current Textual terminal dashboard.
 
 The dashboard is not a second backend. It still drives the shipped CLI and JSON command surface underneath.
 
 ## Launch
+
+```bash
+homesrvctl
+```
 
 ```bash
 homesrvctl tui

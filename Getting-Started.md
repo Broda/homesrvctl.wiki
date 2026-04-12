@@ -74,10 +74,13 @@ In that shared-group model, `/srv/homesrvctl/cloudflared/config.yml` is intended
 Then validate the local environment:
 
 ```bash
+homesrvctl
 homesrvctl validate
 homesrvctl tunnel status
 sudo homesrvctl bootstrap runtime --dry-run
 ```
+
+A bare `homesrvctl` invocation now launches the same Textual dashboard as `homesrvctl tui`.
 
 `tunnel status` is the fastest way to confirm which tunnel UUID `homesrvctl` is actually using and whether account-scoped Cloudflare API tunnel inspection is available from the local `cloudflared` credentials. If those credentials are intentionally root-only, the command now reports that as a local account-inspection limitation rather than a tunnel failure.
 
