@@ -150,6 +150,7 @@ The current Textual dashboard is operational rather than read-only. It includes:
 - a unified `Tools` / `Stacks` control pane
 - focused detail plus cached last-action results
 - guided stack and tool actions
+- a first-class `Bootstrap` tool that runs `bootstrap assess`
 - keyboard and mouse support
 
 See [[Terminal-Dashboard]] for details.

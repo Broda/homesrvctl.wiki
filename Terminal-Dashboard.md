@@ -20,7 +20,7 @@ homesrvctl tui --refresh-seconds 5
 
 The current Textual TUI includes:
 
-- top summary cards for stacks, `cloudflared`, and validation
+- top summary cards for stacks, `cloudflared`, validation, and bootstrap state
 - a unified left control pane with `Tools` above `Stacks`
 - a focused right detail pane
 - a fixed action button strip in the detail pane
@@ -67,6 +67,20 @@ Focused tools can launch:
 - `cloudflared reload`
 - `cloudflared restart`
 - validation refresh
+- bootstrap assessment refresh
+
+## Bootstrap Tool
+
+The dashboard now treats bootstrap assessment as a first-class host tool rather than a separate CLI-only concern.
+
+That means:
+
+- the normal dashboard refresh also loads `bootstrap assess`
+- the summary strip now includes a `Bootstrap` card
+- the `Bootstrap` tool row renders the current bootstrap state, host support, package/service checks, config/network checks, Cloudflare readiness, issues, and next steps
+- the focused action is still assessment-only for now; it refreshes the latest `bootstrap assess` result rather than mutating the host
+
+This keeps fresh-host readiness visible in the same place operators already inspect `Config`, `Tunnel`, `Cloudflared`, and `Validate`.
 
 ## Creation Boundary
 
