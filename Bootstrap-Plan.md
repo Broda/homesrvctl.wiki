@@ -1,17 +1,19 @@
 # Bootstrap Plan
 
-This page describes the shipped first bootstrap slice plus the planned long-term direction for turning `homesrvctl` into a fresh-host bootstrap tool.
+This page describes the shipped bootstrap slices plus the planned long-term direction for turning `homesrvctl` into a fresh-host bootstrap tool.
 
 ## Current Shipped Slice
 
-The first shipped bootstrap slice is:
+The currently shipped bootstrap slices are:
 
 ```bash
 homesrvctl bootstrap assess
 homesrvctl bootstrap assess --json
+homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
+homesrvctl bootstrap tunnel --account-id <cloudflare-account-id> --json
 ```
 
-This command is non-mutating. It reports whether the current host looks:
+`bootstrap assess` is non-mutating. It reports whether the current host looks:
 
 - `fresh`
 - `partial`
@@ -19,6 +21,15 @@ This command is non-mutating. It reports whether the current host looks:
 - `unsupported`
 
 relative to the first bootstrap target for Debian-family Raspberry Pi hosts.
+
+`bootstrap tunnel` is the first mutating bootstrap slice. It can:
+
+- create a locally managed Cloudflare tunnel through the API
+- safely reuse an existing tunnel when matching local credentials are already available
+- write bootstrap tunnel credentials and a minimal local `cloudflared` config
+- normalize the main `homesrvctl` config tunnel reference to the resolved UUID
+
+It does not yet install packages, create the shared host layout, or wire the `cloudflared` service.
 
 ## Current Reality
 
@@ -29,7 +40,7 @@ Today, `homesrvctl` assumes the hosting platform already exists:
 - `cloudflared` is already installed and configured
 - a Cloudflare Tunnel already exists and is locally usable
 
-On a fresh Raspberry Pi, `homesrvctl` currently provides assessment, setup guidance, domain lifecycle management, stack scaffolding, and operational controls for that existing platform. It does not provision the platform from scratch yet.
+On a fresh Raspberry Pi, `homesrvctl` currently provides assessment, Cloudflare tunnel provisioning, setup guidance, domain lifecycle management, stack scaffolding, and operational controls for an otherwise existing platform. It does not provision the platform from scratch yet.
 
 ## Planned First Target
 
@@ -76,7 +87,7 @@ The planned bootstrap workflow needs to cover:
 The roadmap currently splits this into:
 
 - `12.1 Bootstrap Assessment`
-- `12.2 Cloudflare Remote Tunnel Provisioning`
+- `12.2 Cloudflare Tunnel Provisioning`
 - `12.3 Host Runtime Bootstrap`
 - `12.4 Config And Service Wiring`
 - `12.5 First-Run Validation`

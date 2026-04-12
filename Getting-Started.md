@@ -18,9 +18,12 @@ The first shipped bootstrap slice is now:
 ```bash
 homesrvctl bootstrap assess
 homesrvctl bootstrap assess --json
+homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
 ```
 
-That command is non-mutating. It reports whether the host looks `fresh`, `partial`, `ready`, or `unsupported` relative to the first Debian-family Raspberry Pi bootstrap target.
+`bootstrap assess` is non-mutating. It reports whether the host looks `fresh`, `partial`, `ready`, or `unsupported` relative to the first Debian-family Raspberry Pi bootstrap target.
+
+`bootstrap tunnel` is the first mutating bootstrap slice. It creates the shared Cloudflare tunnel when needed, writes local bootstrap tunnel material, and updates the main config to the resolved tunnel UUID. It does not install packages or wire the `cloudflared` service yet.
 
 ## Install
 
@@ -110,6 +113,7 @@ homesrvctl tunnel status
 homesrvctl cloudflared status
 homesrvctl cloudflared setup
 homesrvctl bootstrap assess
+homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
 homesrvctl cloudflared config-test
 homesrvctl cloudflared reload --dry-run
 ```
