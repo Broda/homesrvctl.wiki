@@ -11,6 +11,8 @@
 - a shared external Docker network such as `web` already exists
 - the Cloudflare Tunnel is locally managed and already functional
 
+That is the current shipped model. On a fresh Raspberry Pi today, installing `homesrvctl` gives you management and inspection for an already-built platform. It does not yet provision Docker, Traefik, `cloudflared`, or the first tunnel for you.
+
 ## Install
 
 From PyPI:
@@ -104,6 +106,25 @@ homesrvctl cloudflared reload --dry-run
 
 `reload` is only available when the detected runtime exposes a safe reload command.
 See [[Tunnel-Inspection]] for tunnel resolution details and API-backed tunnel status behavior.
+
+## Long-Term Direction
+
+The long-term product direction is to add a first-class bootstrap workflow for fresh Raspberry Pi hosts.
+
+Planned target:
+
+- Raspberry Pi OS / Debian-family Linux
+- one shared host tunnel
+- Traefik retained as the local ingress router
+- Cloudflare API token as the primary setup credential
+
+Desired end state:
+
+- install `homesrvctl`
+- run a bootstrap workflow
+- end with Docker, Compose, Traefik, `cloudflared`, service/group wiring, a Cloudflare tunnel, and a ready `homesrvctl` config
+
+See [[Bootstrap-Plan]] for the roadmap-level target state.
 
 ## Terminal Dashboard
 

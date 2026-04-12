@@ -9,6 +9,7 @@ Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hostin
 - [[Tunnel-Inspection]]
 - [[Configuration]]
 - [[Domain-Workflow]]
+- [[Bootstrap-Plan]]
 - [[Release-Process]]
 
 ## What It Does
@@ -21,6 +22,7 @@ Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hostin
 - Validates the local hosting environment and diagnoses stack routing
 - Supports stack-local routing overrides and named routing profiles
 - Exposes an operational Textual TUI with keyboard and mouse support plus the common local creation flows: stack scaffolding, apex-domain onboarding, and first-run verification
+- Documents a planned future bootstrap direction for fresh Raspberry Pi hosts
 
 ## Install
 
@@ -51,4 +53,5 @@ homesrvctl cloudflared reload --dry-run
 - The CLI command is also `homesrvctl`.
 - New starter configs default `cloudflared_config` to `/srv/homesrvctl/cloudflared/config.yml`, while existing installs keep honoring their configured path.
 - The first-class `cloudflared` setup model now uses a dedicated `homesrvctl` group so secret tunnel credentials can stay non-public while remaining readable to trusted operators.
+- The long-term roadmap now targets a fresh-host bootstrap workflow for Debian-family Raspberry Pi systems, but that bootstrap path is not shipped yet.
 - Tagged releases publish to TestPyPI first, then PyPI, then GitHub Releases.

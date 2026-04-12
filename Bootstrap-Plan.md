@@ -1,0 +1,73 @@
+# Bootstrap Plan
+
+This page describes the planned long-term direction for turning `homesrvctl` into a fresh-host bootstrap tool. It is roadmap guidance, not shipped behavior.
+
+## Current Reality
+
+Today, `homesrvctl` assumes the hosting platform already exists:
+
+- Docker and Docker Compose are installed
+- Traefik is already working
+- `cloudflared` is already installed and configured
+- a Cloudflare Tunnel already exists and is locally usable
+
+On a fresh Raspberry Pi, `homesrvctl` currently provides assessment, setup guidance, domain lifecycle management, stack scaffolding, and operational controls for that existing platform. It does not provision the platform from scratch yet.
+
+## Planned First Target
+
+The first bootstrap target is:
+
+- Raspberry Pi OS / Debian-family Linux
+- `apt` + `systemd`
+- one shared host tunnel
+- Traefik retained as the local ingress router
+- Cloudflare API token as the primary setup credential
+
+Browser-login-based setup may come later, but it is not the first target.
+
+## Desired First-Run Outcome
+
+Long term, the goal is:
+
+1. install `homesrvctl`
+2. run a bootstrap workflow
+3. end with:
+   - Docker
+   - Docker Compose
+   - Traefik
+   - `cloudflared`
+   - shared directories and Unix group wiring
+   - a Cloudflare tunnel
+   - a ready `homesrvctl` config
+4. use `domain add`, `site init`, `app init`, and `up` without a separate one-time Cloudflare dashboard setup step
+
+## Major Responsibilities
+
+The planned bootstrap workflow needs to cover:
+
+- fresh-host assessment
+- Debian-family package and service installation
+- baseline Traefik runtime setup
+- Cloudflare tunnel creation or reuse through the API
+- `cloudflared` config and service wiring
+- `homesrvctl` config creation
+- first-run validation
+
+## Planned Milestone Shape
+
+The roadmap currently splits this into:
+
+- `12.1 Bootstrap Assessment`
+- `12.2 Cloudflare Remote Tunnel Provisioning`
+- `12.3 Host Runtime Bootstrap`
+- `12.4 Config And Service Wiring`
+- `12.5 First-Run Validation`
+
+## Out Of Scope For The First Bootstrap Target
+
+The first bootstrap target is not planned to include:
+
+- non-Debian Linux families
+- cross-platform host provisioning
+- one tunnel per domain or per app
+- browser-login-first setup as the primary path
