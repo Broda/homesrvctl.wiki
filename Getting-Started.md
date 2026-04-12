@@ -18,10 +18,13 @@ The first shipped bootstrap slice is now:
 ```bash
 homesrvctl bootstrap assess
 homesrvctl bootstrap assess --json
+sudo homesrvctl bootstrap runtime
 homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
 ```
 
 `bootstrap assess` is non-mutating. It reports whether the host looks `fresh`, `partial`, `ready`, or `unsupported` relative to the first Debian-family Raspberry Pi bootstrap target.
+
+`bootstrap runtime` is the host-baseline bootstrap slice. It installs Docker Engine, Docker Compose, and `cloudflared`, creates the shared `homesrvctl` group and `/srv/homesrvctl` directory layout, creates the external Docker network, and writes plus starts the baseline Traefik runtime.
 
 `bootstrap tunnel` is the first mutating bootstrap slice. It creates the shared Cloudflare tunnel when needed, writes local bootstrap tunnel material, and updates the main config to the resolved tunnel UUID. It does not install packages or wire the `cloudflared` service yet.
 
@@ -66,6 +69,7 @@ Then validate the local environment:
 ```bash
 homesrvctl validate
 homesrvctl tunnel status
+sudo homesrvctl bootstrap runtime --dry-run
 ```
 
 `tunnel status` is the fastest way to confirm which tunnel UUID `homesrvctl` is actually using and whether account-scoped Cloudflare API tunnel inspection is available from the local `cloudflared` credentials. If those credentials are intentionally root-only, the command now reports that as a local account-inspection limitation rather than a tunnel failure.

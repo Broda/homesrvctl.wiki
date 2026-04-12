@@ -9,6 +9,8 @@ The currently shipped bootstrap slices are:
 ```bash
 homesrvctl bootstrap assess
 homesrvctl bootstrap assess --json
+sudo homesrvctl bootstrap runtime
+homesrvctl bootstrap runtime --dry-run --json
 homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
 homesrvctl bootstrap tunnel --account-id <cloudflare-account-id> --json
 ```
@@ -31,6 +33,16 @@ relative to the first bootstrap target for Debian-family Raspberry Pi hosts.
 
 It does not yet install packages, create the shared host layout, or wire the `cloudflared` service.
 
+`bootstrap runtime` is the host-baseline bootstrap slice. It can:
+
+- install Docker Engine, Docker Compose, and `cloudflared`
+- create the shared `homesrvctl` Unix group and `/srv/homesrvctl` directory layout
+- add the selected operator user to the `homesrvctl` and `docker` groups
+- create the shared external Docker network
+- write and start the baseline Traefik runtime
+
+It does not yet wire the `cloudflared` service or finish the final config/service convergence story.
+
 ## Current Reality
 
 Today, `homesrvctl` assumes the hosting platform already exists:
@@ -40,7 +52,7 @@ Today, `homesrvctl` assumes the hosting platform already exists:
 - `cloudflared` is already installed and configured
 - a Cloudflare Tunnel already exists and is locally usable
 
-On a fresh Raspberry Pi, `homesrvctl` currently provides assessment, Cloudflare tunnel provisioning, setup guidance, domain lifecycle management, stack scaffolding, and operational controls for an otherwise existing platform. It does not provision the platform from scratch yet.
+On a fresh Raspberry Pi, `homesrvctl` currently provides assessment, host runtime bootstrap, Cloudflare tunnel provisioning, setup guidance, domain lifecycle management, stack scaffolding, and operational controls for a partially converged platform. It does not provision the full platform from scratch yet.
 
 ## Planned First Target
 

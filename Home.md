@@ -36,6 +36,7 @@ pip install homesrvctl
 homesrvctl config init
 homesrvctl config show --stack example.com --json
 homesrvctl bootstrap assess
+sudo homesrvctl bootstrap runtime
 homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
 homesrvctl tunnel status
 homesrvctl domain add example.com
@@ -56,6 +57,7 @@ homesrvctl cloudflared reload --dry-run
 - New starter configs default `cloudflared_config` to `/srv/homesrvctl/cloudflared/config.yml`, while existing installs keep honoring their configured path.
 - The first-class `cloudflared` setup model now uses a dedicated `homesrvctl` group so secret tunnel credentials can stay non-public while remaining readable to trusted operators.
 - `homesrvctl bootstrap assess` is now shipped as the non-mutating first bootstrap slice for Debian-family Raspberry Pi hosts.
+- `homesrvctl bootstrap runtime` is now shipped as the host-baseline bootstrap slice for Docker, `cloudflared`, the shared directories/groups, the external Docker network, and baseline Traefik.
 - `homesrvctl bootstrap tunnel` is now shipped as the first mutating bootstrap slice for Cloudflare tunnel provisioning and local bootstrap material writing.
-- Host package installation and service wiring remain later bootstrap milestones.
+- Cloudflared service wiring remains a later bootstrap milestone.
 - Tagged releases publish to TestPyPI first, then PyPI, then GitHub Releases.
