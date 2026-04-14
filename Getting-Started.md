@@ -122,6 +122,21 @@ homesrvctl up portal.example.com
 
 This generates a static frontend plus a small Python API behind the same hostname, with the API routed on `/api`.
 
+## Rust + React + Postgres Scaffold
+
+```bash
+homesrvctl app init app.example.com --template rust-react-postgres
+homesrvctl up app.example.com
+```
+
+This generates a three-service stack for the current Raspberry Pi-oriented hosting model:
+
+- a React + Vite frontend served by nginx
+- an internal Rust API that exposes `/healthz`
+- a stack-private Postgres database
+
+Traefik only routes to the frontend service, and nginx proxies `/api` to the Rust backend so browser requests stay on one origin.
+
 ## Cloudflared Runtime Controls
 
 ```bash

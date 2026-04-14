@@ -17,7 +17,7 @@ Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hostin
 - Manages apex and wildcard Cloudflare DNS records for hosted domains
 - Reconciles local `cloudflared` ingress entries
 - Inspects the configured Cloudflare Tunnel reference and resolved tunnel UUID
-- Scaffolds static sites plus static-api, Jekyll, Node, and Python app directories
+- Scaffolds static sites plus static-api, Jekyll, Node, Python, and Rust + React + Postgres app directories
 - Starts and stops per-hostname Docker Compose stacks
 - Validates the local hosting environment and diagnoses stack routing
 - Supports stack-local routing overrides and named routing profiles
