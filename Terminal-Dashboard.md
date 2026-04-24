@@ -53,6 +53,8 @@ Focused stacks can launch:
 - `domain repair`
 - `domain remove`
 
+In the stack list, subdomain stacks render directly under an existing apex-domain stack with an indented dash label, for example `example.com` followed by `- app.example.com`.
+
 Focused tools can launch:
 
 - `config show`
