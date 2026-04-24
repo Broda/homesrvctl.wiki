@@ -59,6 +59,8 @@ Stack detail also includes the latest external HTTPS check. A public 404 is show
 
 After a focused stack action completes, the TUI refreshes the dashboard snapshot and reloads the selected stack detail/status probes automatically. For lifecycle actions such as `up`, `restart`, and `down`, it also runs a short follow-up refresh so external HTTPS status can catch up after the stack starts.
 
+Command output shown in TUI detail panes is treated as plain text. This keeps ANSI-colored tracebacks or bracketed output from failed subprocesses from being interpreted as Textual markup.
+
 Focused tools can launch:
 
 - `config show`
