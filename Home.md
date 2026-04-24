@@ -28,7 +28,7 @@ Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hostin
 ## Install
 
 ```bash
-pip install homesrvctl
+pipx install homesrvctl
 ```
 
 Running `homesrvctl` with no arguments launches the same Textual dashboard as `homesrvctl tui`.
@@ -37,6 +37,8 @@ Running `homesrvctl` with no arguments launches the same Textual dashboard as `h
 
 ```bash
 homesrvctl config init
+homesrvctl version
+homesrvctl install status
 homesrvctl config show --stack example.com --json
 homesrvctl bootstrap assess
 sudo homesrvctl bootstrap runtime

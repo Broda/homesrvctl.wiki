@@ -41,7 +41,20 @@ What is not shipped is a single fully automated first-run wizard. The supported 
 From PyPI:
 
 ```bash
-pip install homesrvctl
+pipx install homesrvctl
+```
+
+Upgrade an existing PyPI install:
+
+```bash
+pipx upgrade homesrvctl
+```
+
+If an older script already exists at `~/.local/bin/homesrvctl`, use the built-in install diagnostics to see what command is active and what repair commands are recommended:
+
+```bash
+homesrvctl version --json
+homesrvctl install status
 ```
 
 From a local checkout:
