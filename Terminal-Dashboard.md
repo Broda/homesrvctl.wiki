@@ -134,7 +134,7 @@ Recent polish also tightened the operator-facing detail copy:
 - domain detail shows `repairable` as `N/A`, `yes`, or `no`
 - domain detail shows `manual fix required: yes/no`
 - Config, Cloudflared, and Bootstrap detail panes normalize booleans, unknown values, and existence states as `yes/no`, `N/A`, and `exists/does not exist`
-- repeated checks, command results, DNS records, and ingress routes render in rounded Unicode table layouts so status, target, and detail columns scan more quickly
+- repeated checks, command results, DNS records, and ingress routes render in rounded Unicode table layouts so status, target, and detail columns scan more quickly; column widths are based on visible text, so color markup does not skew alignment
 - long repair guidance, next commands, and notes stay as lists so operator commands remain easy to copy and read
 
 ## Interaction Model
