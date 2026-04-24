@@ -21,7 +21,7 @@ homesrvctl config show --stack example.com --json
 tunnel_name: homesrvctl-tunnel
 sites_root: /srv/homesrvctl/sites
 docker_network: web
-traefik_url: http://localhost:8081
+traefik_url: http://localhost:80
 cloudflared_config: /srv/homesrvctl/cloudflared/config.yml
 cloudflare_api_token: ""
 profiles: {}
@@ -39,6 +39,16 @@ The first-class shared setup model uses:
   - files `640`
 
 The tunnel credentials JSON is secret material. It should not be world-readable. If you want unprivileged `homesrvctl` tunnel inspection, grant access through the `homesrvctl` group instead of broad file permissions.
+
+The intended daily-operations model is non-root after one-time bootstrap:
+
+- `sudo homesrvctl bootstrap runtime` creates the shared `homesrvctl` group, adds the operator to `homesrvctl` and `docker`, and creates group-writable shared directories
+- `sudo homesrvctl bootstrap wiring` installs systemd wiring plus a narrow sudoers rule for `cloudflared` restart/reload only
+- after logging out and back in, the operator can run stack scaffolding, domain mutation, Docker Compose stack lifecycle, and TUI operations without running `homesrvctl` as root
+
+Membership in the Docker group is powerful and should be granted only to trusted operators.
+
+For the shipped bootstrap Traefik runtime, `traefik_url` should target the public web entrypoint on host port 80. Host port 8081 is reserved for the Traefik dashboard/API and should not be used as the Cloudflare Tunnel ingress target.
 
 ## Optional Routing Profiles
 
@@ -116,6 +126,7 @@ For `homesrvctl cloudflared status`, those warnings are advisory. If the runtime
 `homesrvctl` now also treats config ownership and runtime alignment as first-class setup concerns:
 
 - `homesrvctl cloudflared status` reports whether the configured `cloudflared_config` path exists, is writable by the current user, whether the tunnel credentials JSON is readable, and whether the active runtime is aligned with the configured path
+- `homesrvctl cloudflared status` also reports whether the current user is in the expected groups and whether scoped `cloudflared` service control is available
 - `homesrvctl cloudflared setup` prints exact shared-group migration commands when a systemd override or config / credentials migration is needed
 - `homesrvctl` does not prompt for `sudo` inside the CLI or TUI; it prints the exact privileged commands for you to run manually
 

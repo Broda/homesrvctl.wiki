@@ -23,7 +23,7 @@ Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hostin
 - Validates the local hosting environment and diagnoses stack routing
 - Supports stack-local routing overrides and named routing profiles
 - Exposes an operational Textual TUI with keyboard and mouse support plus the common local creation flows: stack scaffolding, apex-domain onboarding, and first-run verification
-- Documents a planned future bootstrap direction for fresh Raspberry Pi hosts
+- Ships explicit bootstrap slices for the first Debian-family Raspberry Pi host target
 
 ## Install
 
@@ -44,7 +44,7 @@ homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
 sudo homesrvctl bootstrap wiring
 homesrvctl bootstrap validate
 homesrvctl tunnel status
-homesrvctl domain add example.com
+homesrvctl domain add example.com --restart-cloudflared
 homesrvctl domain status example.com
 homesrvctl site init example.com
 homesrvctl app init app.example.com --template node --port app=3100
@@ -63,9 +63,5 @@ homesrvctl cloudflared reload --dry-run
 - The CLI command is also `homesrvctl`.
 - New starter configs default `cloudflared_config` to `/srv/homesrvctl/cloudflared/config.yml`, while existing installs keep honoring their configured path.
 - The first-class `cloudflared` setup model now uses a dedicated `homesrvctl` group so secret tunnel credentials can stay non-public while remaining readable to trusted operators.
-- `homesrvctl bootstrap assess` is now shipped as the non-mutating first bootstrap slice for Debian-family Raspberry Pi hosts.
-- `homesrvctl bootstrap runtime` is now shipped as the host-baseline bootstrap slice for Docker, `cloudflared`, the shared directories/groups, the external Docker network, and baseline Traefik.
-- `homesrvctl bootstrap tunnel` is now shipped as the first mutating bootstrap slice for Cloudflare tunnel provisioning and local bootstrap material writing.
-- `homesrvctl bootstrap wiring` is now shipped as the shared-group cloudflared config and service convergence slice.
-- `homesrvctl bootstrap validate` is now shipped as the final bootstrap-readiness check for the completed baseline.
+- Bootstrap is explicit rather than a one-command installer: `assess`, `runtime`, `tunnel`, `wiring`, and `validate` can be run and inspected as separate operator-controlled steps.
 - Tagged releases publish to TestPyPI first, then PyPI, then GitHub Releases.

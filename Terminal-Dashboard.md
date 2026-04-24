@@ -47,6 +47,7 @@ Focused stacks can launch:
 - `up`
 - `down`
 - `restart`
+- `cleanup`
 - `doctor`
 - `domain add`
 - `domain repair`
@@ -106,6 +107,7 @@ The TUI is still layered over the existing CLI instead of becoming a separate fo
 ## Cloudflared Setup Repair
 
 When the focused `Cloudflared` tool detects that the configured ingress file is not writable, the tunnel credentials JSON is not readable from the current user, or the active systemd `--config` path does not match, the detail pane now surfaces that setup state directly.
+It also reports whether the current user is in the expected operator groups and whether scoped `cloudflared` restart/reload control is available for non-root domain mutation flows.
 
 The tool pane also exposes a `Fix Setup` action. That runs `homesrvctl cloudflared setup` underneath and keeps the generated repair commands visible in the dashboard.
 

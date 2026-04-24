@@ -42,6 +42,7 @@ It is intentionally scoped to tunnel provisioning and local tunnel material. Use
 - install Docker Engine, Docker Compose, and `cloudflared`
 - create the shared `homesrvctl` Unix group and `/srv/homesrvctl` directory layout
 - add the selected operator user to the `homesrvctl` and `docker` groups
+- make stack and shared `cloudflared` directories writable by the trusted operator group
 - create the shared external Docker network
 - write and start the baseline Traefik runtime
 
@@ -54,10 +55,12 @@ It is intentionally scoped to the host runtime baseline. Use `bootstrap wiring` 
 - migrate local tunnel credentials into the shared config directory
 - write the shared cloudflared config
 - install the required systemd unit or override
+- install a scoped sudoers policy that allows `homesrvctl` group members to restart or reload only the `cloudflared` service
 - enable the `cloudflared` service
 
 It expects the tunnel credentials to already exist locally, typically from `bootstrap tunnel` or an earlier local `cloudflared` setup.
-In the supported shared-group model, the shared config file is group-writable for trusted operators while the tunnel credentials JSON remains non-public.
+In the supported shared-group model, the shared config directory and config file are writable for trusted operators while the tunnel credentials JSON remains non-public and group-readable.
+Operators should log out and back in after group membership changes so the current shell sees `homesrvctl` and `docker` access.
 
 `bootstrap validate` is the final shipped bootstrap-readiness slice. It can:
 
