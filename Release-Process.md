@@ -28,3 +28,8 @@ Each release publishes:
 
 - PyPI is the primary install channel
 - GitHub Releases remain an additional artifact channel
+
+## Current Release Prep
+
+- `0.3.0` is the next prepared release version.
+- The `0.3.0` release collects the bootstrap, TUI, scaffold, cleanup, diagnostics, and non-root operator workflow work that landed after `0.2.0`.
