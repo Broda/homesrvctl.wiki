@@ -55,6 +55,8 @@ Focused stacks can launch:
 
 In the stack list, subdomain stacks render directly under an existing apex-domain stack with an indented dash label, for example `example.com` followed by `- app.example.com`.
 
+Stack detail also includes the latest external HTTPS check. A public 404 is shown as a warning when the tunnel reaches the host but the app or Traefik router returns not found, which keeps it distinct from DNS, tunnel, or local Traefik failures.
+
 Focused tools can launch:
 
 - `config show`
