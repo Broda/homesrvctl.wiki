@@ -57,7 +57,7 @@ In the stack list, subdomain stacks render directly under an existing apex-domai
 
 Stack detail also includes the latest external HTTPS check. A public 404 is shown as a warning when the tunnel reaches the host but the app or Traefik router returns not found, which keeps it distinct from DNS, tunnel, or local Traefik failures.
 
-After a focused stack action completes, the TUI refreshes the dashboard snapshot and reloads the selected stack detail/status probes automatically. For example, `up`, `restart`, and `down` should update the visible stack pane without requiring a manual refresh.
+After a focused stack action completes, the TUI refreshes the dashboard snapshot and reloads the selected stack detail/status probes automatically. For lifecycle actions such as `up`, `restart`, and `down`, it also runs a short follow-up refresh so external HTTPS status can catch up after the stack starts.
 
 Focused tools can launch:
 
