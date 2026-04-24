@@ -148,6 +148,7 @@ This generates a three-service stack for the current Raspberry Pi-oriented hosti
 - a stack-private Postgres database
 
 Traefik only routes to the frontend service, and nginx proxies `/api` to the Rust backend so browser requests stay on one origin.
+The Rust API image builds with a Rust 1.88 toolchain and its healthcheck verifies Postgres before Docker marks the API healthy.
 
 ## Inspect Stack Ports
 
