@@ -131,8 +131,9 @@ Recent polish also tightened the operator-facing detail copy:
 
 - stack detail now shows `compose file: exists` or `does not exist`
 - effective config shows `has local config: yes/no`
-- domain detail shows `repairable` as `N/A`, `Yes`, or `No`
+- domain detail shows `repairable` as `N/A`, `yes`, or `no`
 - domain detail shows `manual fix required: yes/no`
+- Config, Cloudflared, and Bootstrap detail panes normalize booleans, unknown values, and existence states as `yes/no`, `N/A`, and `exists/does not exist`
 - DNS and ingress sections now render in bordered table layouts so hostname, match state, target, and detail scan more quickly
 
 ## Interaction Model
