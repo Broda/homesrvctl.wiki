@@ -19,6 +19,7 @@ Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hostin
 - Inspects the configured Cloudflare Tunnel reference and resolved tunnel UUID
 - Scaffolds static sites plus static-api, Jekyll, Node, Python, and Rust + React + Postgres app directories
 - Detects existing app/site source families before wrapper or adoption work
+- Generates homesrvctl-owned hosting wrappers for existing static directories and Dockerfile-based apps
 - Reports stack-internal service ports and supports template-aware scaffold port overrides where a shipped app template exposes them
 - Starts and stops per-hostname Docker Compose stacks
 - Validates the local hosting environment and diagnoses stack routing
@@ -51,6 +52,7 @@ homesrvctl domain add example.com --restart-cloudflared
 homesrvctl domain status example.com
 homesrvctl site init example.com
 homesrvctl app detect ./existing-app
+homesrvctl app wrap wrapped.example.com --source ./existing-app --service-port 3000
 homesrvctl app init app.example.com --template node --port app=3100
 homesrvctl ports list --stack app.example.com
 homesrvctl up example.com

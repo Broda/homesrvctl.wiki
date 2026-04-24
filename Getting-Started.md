@@ -154,6 +154,24 @@ Current advisory families include:
 - `compose`
 - `unknown`
 
+## Existing Source Wrappers
+
+```bash
+homesrvctl app wrap static.example.com --source ./existing-static
+homesrvctl app wrap api.example.com --source ./existing-dockerfile-app --service-port 3000
+homesrvctl up api.example.com
+homesrvctl doctor api.example.com
+```
+
+`app wrap` generates homesrvctl-owned hosting files under the configured sites root while leaving the source directory unchanged.
+
+Current wrapper families:
+
+- `static`: serves an existing static directory through nginx using a read-only bind mount.
+- `dockerfile`: builds an existing source directory that already contains a `Dockerfile` and routes Traefik to the configured internal service port.
+
+Use `--family static` or `--family dockerfile` to override detection when needed. Use `--service-port` for Dockerfile-based apps when the container listens on a non-default internal port.
+
 ## Static Website + API Scaffold
 
 ```bash
