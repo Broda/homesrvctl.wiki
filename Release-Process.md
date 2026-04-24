@@ -31,5 +31,5 @@ Each release publishes:
 
 ## Current Release Prep
 
-- `0.3.0` is the next prepared release version.
-- The `0.3.0` release collects the bootstrap, TUI, scaffold, cleanup, diagnostics, and non-root operator workflow work that landed after `0.2.0`.
+- `0.4.0` is the next prepared release version.
+- The `0.4.0` release collects the version/install diagnostics and terminal-dashboard readability work that landed after `0.3.0`.
