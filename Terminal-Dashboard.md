@@ -93,6 +93,7 @@ Some inputs still remain intentionally CLI-first:
 
 - stack scaffold `--dry-run`
 - explicit scaffold `--force` as an up-front prompt, though the TUI does surface overwrite confirmation after a conflicting scaffold run
+- template-aware scaffold port overrides such as `app init --port api=8100`
 
 Some broader workflows remain intentionally out of scope:
 

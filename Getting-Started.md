@@ -11,9 +11,9 @@
 - a shared external Docker network such as `web` already exists
 - the Cloudflare Tunnel is locally managed and already functional
 
-That is the current shipped model. On a fresh Raspberry Pi today, installing `homesrvctl` gives you management and inspection for an already-built platform. It does not yet provision Docker, Traefik, `cloudflared`, or the first tunnel for you.
+That remains the core operating model. For an already-built platform, `homesrvctl` provides management and inspection. For the first Debian-family Raspberry Pi target, the shipped bootstrap commands can now converge the baseline runtime, shared tunnel, `cloudflared` wiring, and final readiness checks as explicit operator-run slices.
 
-The first shipped bootstrap slice is now:
+The shipped bootstrap sequence is:
 
 ```bash
 homesrvctl bootstrap assess
@@ -28,11 +28,13 @@ homesrvctl bootstrap validate
 
 `bootstrap runtime` is the host-baseline bootstrap slice. It installs Docker Engine, Docker Compose, and `cloudflared`, creates the shared `homesrvctl` group and `/srv/homesrvctl` directory layout, creates the external Docker network, and writes plus starts the baseline Traefik runtime.
 
-`bootstrap tunnel` is the first mutating bootstrap slice. It creates the shared Cloudflare tunnel when needed, writes local bootstrap tunnel material, and updates the main config to the resolved tunnel UUID. It does not install packages or wire the `cloudflared` service yet.
+`bootstrap tunnel` creates the shared Cloudflare tunnel when needed, writes local bootstrap tunnel material, and updates the main config to the resolved tunnel UUID.
 
 `bootstrap wiring` is the shared-group cloudflared convergence slice. It normalizes the config path to `/srv/homesrvctl/cloudflared/config.yml`, migrates tunnel credentials into the shared directory, installs the required systemd unit or override, and enables the `cloudflared` service.
 
 `bootstrap validate` is the final shipped bootstrap check. It composes bootstrap assessment, host validation, tunnel resolution, and shared-group `cloudflared` setup readiness into one explicit `ready`, `not_ready`, or `unsupported` result for the current host.
+
+What is not shipped is a single fully automated first-run wizard. The supported path is the explicit command sequence above.
 
 ## Install
 
@@ -117,6 +119,7 @@ This generates a simple nginx-backed static site with `html/index.html`, a place
 
 ```bash
 homesrvctl app init portal.example.com --template static-api
+homesrvctl app init portal.example.com --template static-api --port api=8100
 homesrvctl up portal.example.com
 ```
 
@@ -126,6 +129,8 @@ This generates a static frontend plus a small Python API behind the same hostnam
 
 ```bash
 homesrvctl app init app.example.com --template rust-react-postgres
+homesrvctl app init app.example.com --template rust-react-postgres --port api=8181
+homesrvctl ports list --stack app.example.com
 homesrvctl up app.example.com
 ```
 
@@ -136,6 +141,16 @@ This generates a three-service stack for the current Raspberry Pi-oriented hosti
 - a stack-private Postgres database
 
 Traefik only routes to the frontend service, and nginx proxies `/api` to the Rust backend so browser requests stay on one origin.
+
+## Inspect Stack Ports
+
+```bash
+homesrvctl ports list
+homesrvctl ports list --stack app.example.com
+homesrvctl ports list --json
+```
+
+`ports list` reports the internal service ports discovered from each rendered stack's compose, healthcheck, environment, and Dockerfile wiring. Use `app init --port NAME=PORT` when a shipped template supports a configurable port and you want a non-default baseline.
 
 ## Cloudflared Runtime Controls
 
@@ -152,9 +167,9 @@ homesrvctl cloudflared reload --dry-run
 `reload` is only available when the detected runtime exposes a safe reload command.
 See [[Tunnel-Inspection]] for tunnel resolution details and API-backed tunnel status behavior.
 
-## Long-Term Direction
+## Bootstrap Direction
 
-The long-term product direction is to add a first-class bootstrap workflow for fresh Raspberry Pi hosts.
+The product direction is to keep improving the first-class bootstrap workflow for fresh Raspberry Pi hosts while preserving explicit operator control over host-changing steps.
 
 Planned target:
 
