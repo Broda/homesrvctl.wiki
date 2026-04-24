@@ -135,6 +135,25 @@ homesrvctl up www.example.com
 
 This generates a simple nginx-backed static site with `html/index.html`, a placeholder `html/favicon.svg`, starter CSS and JS files under `html/assets/`, an `images` folder placeholder, and a generated `README.md`.
 
+## Existing Source Detection
+
+```bash
+homesrvctl app detect ./existing-app
+homesrvctl app detect ./existing-app --json
+```
+
+`app detect` is read-only. It inspects an existing source directory and reports the likely family, confidence, evidence, issues, and next steps before any wrapper or adoption command changes the host.
+
+Current advisory families include:
+
+- `static`
+- `node`
+- `python`
+- `jekyll`
+- `dockerfile`
+- `compose`
+- `unknown`
+
 ## Static Website + API Scaffold
 
 ```bash
