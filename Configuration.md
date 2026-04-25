@@ -75,10 +75,15 @@ Per-stack overrides may also be stored in:
 Supported stack-local keys:
 
 ```yaml
+scaffold:
+  kind: app
+  template: node
 profile: edge
 docker_network: edge
 traefik_url: http://localhost:9001
 ```
+
+New scaffold and wrapper commands write the `scaffold` block as informational metadata. `config show --stack` and the TUI use it to show the stack type, such as `site/static`, `app/node`, or `app-wrapper/static`. Existing stacks without the block continue to work and show the type as unavailable.
 
 Resolution order is:
 

@@ -130,6 +130,7 @@ The current privilege model is explicit:
 Recent polish also tightened the operator-facing detail copy:
 
 - stack detail now shows `compose file: exists` or `does not exist`
+- stack detail effective config shows scaffold type for new stacks, such as `site/static`, `app/node`, or `app-wrapper/static`
 - effective config shows `has local config: yes/no`
 - domain detail shows `repairable` as `N/A`, `yes`, or `no`
 - domain detail shows `manual fix required: yes/no`
