@@ -61,6 +61,8 @@ After a focused stack action completes, the TUI refreshes the dashboard snapshot
 
 Command output shown in TUI detail panes is treated as plain text. This keeps ANSI-colored tracebacks or bracketed output from failed subprocesses from being interpreted as Textual markup.
 
+When a JSON-backed TUI action fails before it can emit JSON, the dashboard surfaces the underlying CLI error text. For example, a failed guided stack creation should show the configuration, Cloudflare, or cloudflared setup problem instead of a generic `invalid JSON output` notice.
+
 Focused tools can launch:
 
 - `config show`
