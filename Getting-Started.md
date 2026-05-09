@@ -65,6 +65,8 @@ source .venv/bin/activate
 pip install -e .
 ```
 
+If a locally installed checkout exits immediately with `ImportError: cannot import name 'render_template' from 'homesrvctl.templates'`, reinstall from a checkout that includes the template-package import fix and rerun `homesrvctl install status` to confirm which command path is active.
+
 ## First Run
 
 Initialize the default config:
