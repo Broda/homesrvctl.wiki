@@ -33,7 +33,7 @@ Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hostin
 pipx install homesrvctl
 ```
 
-Running `homesrvctl` with no arguments launches the same Textual dashboard as `homesrvctl tui`.
+Running `homesrvctl` with no arguments launches the same Textual dashboard as `homesrvctl tui` in an interactive terminal. In non-interactive shells, it prints normal command help.
 
 ## Core Commands
 

@@ -1,6 +1,6 @@
 # Terminal Dashboard
 
-`homesrvctl` with no arguments, and `homesrvctl tui`, both launch the current Textual terminal dashboard.
+`homesrvctl` with no arguments, and `homesrvctl tui`, both launch the current Textual terminal dashboard in an interactive terminal. In non-interactive shells, bare `homesrvctl` prints normal command help instead.
 
 The dashboard is not a second backend. It still drives the shipped CLI and JSON command surface underneath.
 
@@ -177,5 +177,6 @@ The summary cards are shallow shortcuts. The control pane remains the primary na
 ## Environment Assumptions
 
 - interactive terminal I/O is required
+- bare `homesrvctl` falls back to command help when interactive terminal I/O is not available
 - the TUI needs the same local runtime access as the CLI commands it launches
 - if your local environment has not been refreshed since Textual support landed, reinstall or refresh the venv so the dependency is available

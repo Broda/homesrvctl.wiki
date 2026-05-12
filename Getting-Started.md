@@ -97,7 +97,7 @@ homesrvctl tunnel status
 sudo homesrvctl bootstrap runtime --dry-run
 ```
 
-A bare `homesrvctl` invocation now launches the same Textual dashboard as `homesrvctl tui`.
+A bare `homesrvctl` invocation now launches the same Textual dashboard as `homesrvctl tui` in an interactive terminal. In non-interactive shells, it prints normal command help.
 
 `tunnel status` is the fastest way to confirm which tunnel UUID `homesrvctl` is actually using and whether account-scoped Cloudflare API tunnel inspection is available from the local `cloudflared` credentials. If those credentials are intentionally root-only, the command now reports that as a local account-inspection limitation rather than a tunnel failure.
 
