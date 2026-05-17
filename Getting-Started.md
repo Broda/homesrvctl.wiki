@@ -222,28 +222,34 @@ homesrvctl db rebuild
 homesrvctl list --cached
 homesrvctl list --refresh
 homesrvctl list --live
+homesrvctl observe run
+homesrvctl observe status
 homesrvctl daemon run --once
 homesrvctl daemon status
 ```
 
-The local state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`. It is a SQLite cache/index for observed local stack metadata and future dashboard/control-plane workflows. It can be rebuilt from the filesystem, is not the source of truth, and does not store secrets.
+The local state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`. It is a SQLite cache/index for observed local stack metadata, local runtime observations, and future dashboard/control-plane workflows. It can be rebuilt from the filesystem and live systems, is not the source of truth, and does not store secrets.
 
 `homesrvctl list` still scans the configured sites root live by default. Use `list --cached` for fast cached reads, `list --refresh` to refresh local stack metadata before listing from the cache, and `list --live` to force the filesystem view. The TUI prefers cached stack-list data when available and falls back to the live list when the cache is missing or empty.
+
+`observe run` snapshots read-only local runtime state into SQLite: Docker Compose stack status, local `cloudflared` runtime/config status, and configured Traefik URL reachability. `observe status` reads the latest cached observer results without running live checks.
 
 The daemon can run in the foreground for debugging, or as a systemd service on Debian-family hosts:
 
 ```bash
 homesrvctl daemon run --interval-seconds 60
+homesrvctl daemon run --observe-runtime --interval-seconds 60
 sudo homesrvctl daemon install
 sudo homesrvctl daemon install --now
+sudo homesrvctl daemon install --observe-runtime --now
 homesrvctl daemon status
 sudo homesrvctl daemon restart
 sudo homesrvctl daemon uninstall
 ```
 
-`daemon install` writes `/etc/systemd/system/homesrvctl-daemon.service` by default and reloads systemd. `daemon uninstall` removes the unit but leaves the SQLite state database, config, stack files, and logs intact.
+`daemon install` writes `/etc/systemd/system/homesrvctl-daemon.service` by default and reloads systemd. Add `--observe-runtime` to include local runtime observers in the installed daemon. `daemon uninstall` removes the unit but leaves the SQLite state database, config, stack files, and logs intact.
 
-The daemon is read-only, refreshes local stack cache state, and does not expose an API/web server, call provider APIs, run Docker commands, or mutate stacks.
+The daemon and observers are read-only. They do not expose an API/web server, call provider APIs, run Docker mutation commands, or mutate stacks.
 
 ## Cloudflared Runtime Controls
 

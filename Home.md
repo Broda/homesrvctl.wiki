@@ -62,8 +62,12 @@ homesrvctl db status
 homesrvctl list --cached
 homesrvctl list --refresh
 homesrvctl list --live
+homesrvctl observe run
+homesrvctl observe status
 homesrvctl daemon run --once
+homesrvctl daemon run --observe-runtime --interval-seconds 60
 sudo homesrvctl daemon install --now
+sudo homesrvctl daemon install --observe-runtime --now
 homesrvctl daemon status
 sudo homesrvctl daemon restart
 homesrvctl up example.com
@@ -79,8 +83,8 @@ homesrvctl cloudflared reload --dry-run
 - The published Python distribution name is `homesrvctl`.
 - The CLI command is also `homesrvctl`.
 - New starter configs default `cloudflared_config` to `/srv/homesrvctl/cloudflared/config.yml`, while existing installs keep honoring their configured path.
-- The local SQLite state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`; it is a rebuildable cache/index, not the source of truth. `homesrvctl list` remains live by default, while `list --cached`, `daemon run`, the systemd-managed daemon, and the TUI can use or refresh cached stack metadata when available.
-- `homesrvctl daemon install --now` installs `/etc/systemd/system/homesrvctl-daemon.service`, enables it, and starts the same read-only cache refresh daemon. `daemon uninstall` removes the unit but preserves the SQLite database and config.
+- The local SQLite state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`; it is a rebuildable cache/index, not the source of truth. `homesrvctl list` remains live by default, while `list --cached`, `observe run`, `daemon run`, the systemd-managed daemon, and the TUI can use or refresh cached stack metadata and runtime observations when available.
+- `homesrvctl daemon install --now` installs `/etc/systemd/system/homesrvctl-daemon.service`, enables it, and starts the same read-only cache refresh daemon. Add `--observe-runtime` to include Docker Compose status, local `cloudflared` status/config, and Traefik reachability observers. `daemon uninstall` removes the unit but preserves the SQLite database and config.
 - The first-class `cloudflared` setup model now uses a dedicated `homesrvctl` group so secret tunnel credentials can stay non-public while remaining readable to trusted operators.
 - Bootstrap is explicit rather than a one-command installer: `assess`, `runtime`, `tunnel`, `wiring`, and `validate` can be run and inspected as separate operator-controlled steps.
 - Tagged releases publish to TestPyPI first, then PyPI, then GitHub Releases.
