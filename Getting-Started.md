@@ -222,11 +222,15 @@ homesrvctl db rebuild
 homesrvctl list --cached
 homesrvctl list --refresh
 homesrvctl list --live
+homesrvctl daemon run --once
+homesrvctl daemon status
 ```
 
 The local state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`. It is a SQLite cache/index for observed local stack metadata and future dashboard/control-plane workflows. It can be rebuilt from the filesystem, is not the source of truth, and does not store secrets.
 
-`homesrvctl list` still scans the configured sites root live by default. Use `list --cached` for fast cached reads, `list --refresh` to refresh local stack metadata before listing from the cache, and `list --live` to force the filesystem view. The TUI prefers cached stack-list data when available and falls back to the live list when the cache is missing or empty. A daemon, web UI, and provider observers remain future work.
+`homesrvctl list` still scans the configured sites root live by default. Use `list --cached` for fast cached reads, `list --refresh` to refresh local stack metadata before listing from the cache, and `list --live` to force the filesystem view. The TUI prefers cached stack-list data when available and falls back to the live list when the cache is missing or empty.
+
+The daemon is foreground-only in this slice. It is read-only, refreshes local stack cache state, and does not install systemd services, expose an API/web server, call provider APIs, run Docker commands, or mutate stacks.
 
 ## Cloudflared Runtime Controls
 
