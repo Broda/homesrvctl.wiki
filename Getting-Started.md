@@ -231,6 +231,8 @@ homesrvctl infra render mail example.com --region us-east-1
 homesrvctl infra plan mail example.com --region us-east-1
 homesrvctl infra plan mail example.com --region us-east-1 --out tfplan
 homesrvctl infra apply mail example.com --plan-file tfplan
+homesrvctl operations list
+homesrvctl operations show 12
 homesrvctl daemon run --once
 homesrvctl daemon status
 ```
@@ -243,7 +245,9 @@ The local state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`. 
 
 SES observation uses optional AWS SDK support. Install it with `pipx inject homesrvctl boto3` for an existing pipx install, or `pipx install "homesrvctl[aws]"` for a fresh install. It uses `AWS_REGION` or `AWS_DEFAULT_REGION`, the normal AWS credential provider chain, and optional `HOMESRVCTL_SES_DOMAINS=example.com,example.net` to set exact mail domains.
 
-OpenTofu support is explicit and saved-plan based. `infra render mail` writes a generated SES/Cloudflare DNS workspace under `~/.local/share/homesrvctl/infra/workspaces/mail/<domain>` by default, using environment/provider authentication rather than written credentials. `infra plan mail` runs `tofu init` and `tofu plan -detailed-exitcode`; add `--out tfplan` to save a plan file. `infra apply mail` applies only an existing saved plan file and requires an interactive typed confirmation or `--yes`. Saved plan files may contain sensitive values. homesrvctl records only sanitized apply metadata in SQLite and does not store plan contents or full apply output.
+OpenTofu support is explicit and saved-plan based. `infra render mail` writes a generated SES/Cloudflare DNS workspace under `~/.local/share/homesrvctl/infra/workspaces/mail/<domain>` by default, using environment/provider authentication rather than written credentials. `infra plan mail` runs `tofu init` and `tofu plan -detailed-exitcode`; add `--out tfplan` to save a plan file. `infra apply mail` applies only an existing saved plan file and requires an interactive typed confirmation or `--yes`. Saved plan files may contain sensitive values. homesrvctl records sanitized operation/event metadata in SQLite and does not store plan contents or full plan/apply output.
+
+Use `homesrvctl operations list` and `homesrvctl operations show OPERATION_ID` to inspect durable operation history. Operations are visibility records for foreground workflows today; there is no background worker, daemon apply, queued mutation execution, retry, or cancel behavior yet.
 
 The daemon can run in the foreground for debugging, or as a systemd service on Debian-family hosts:
 
@@ -264,7 +268,7 @@ sudo homesrvctl daemon uninstall
 
 `daemon install` writes `/etc/systemd/system/homesrvctl-daemon.service` by default and reloads systemd. Add `--observe-runtime` to include local runtime observers, `--observe-cloudflare` to include read-only Cloudflare provider observation, and `--observe-ses` to include read-only SES provider observation. `daemon uninstall` removes the unit but leaves the SQLite state database, config, stack files, and logs intact.
 
-The daemon and observers are read-only. They do not expose an API/web server, run Docker mutation commands, or mutate stacks. Cloudflare provider observation reads token, zone, DNS, and tunnel readiness only; it does not create, repair, or delete DNS records. SES observation checks AWS/SES account, identity, DKIM, MAIL FROM, and DNS readiness only; it does not create identities, mutate DNS, generate SMTP credentials, request production access, or send email. OpenTofu apply is foreground-only and saved-plan-only; destroy/import/state surgery, backups, Cloudflare Email Routing, inbound SES, provider mutations, operation queues, daemon apply, and API/web remain future work.
+The daemon and observers are read-only. They do not expose an API/web server, run Docker mutation commands, or mutate stacks. Cloudflare provider observation reads token, zone, DNS, and tunnel readiness only; it does not create, repair, or delete DNS records. SES observation checks AWS/SES account, identity, DKIM, MAIL FROM, and DNS readiness only; it does not create identities, mutate DNS, generate SMTP credentials, request production access, or send email. OpenTofu apply is foreground-only and saved-plan-only; destroy/import/state surgery, backups, Cloudflare Email Routing, inbound SES, provider mutations, queued/background mutations, daemon apply, and API/web remain future work.
 
 ## Cloudflared Runtime Controls
 
