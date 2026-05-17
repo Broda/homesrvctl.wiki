@@ -230,7 +230,20 @@ The local state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`. 
 
 `homesrvctl list` still scans the configured sites root live by default. Use `list --cached` for fast cached reads, `list --refresh` to refresh local stack metadata before listing from the cache, and `list --live` to force the filesystem view. The TUI prefers cached stack-list data when available and falls back to the live list when the cache is missing or empty.
 
-The daemon is foreground-only in this slice. It is read-only, refreshes local stack cache state, and does not install systemd services, expose an API/web server, call provider APIs, run Docker commands, or mutate stacks.
+The daemon can run in the foreground for debugging, or as a systemd service on Debian-family hosts:
+
+```bash
+homesrvctl daemon run --interval-seconds 60
+sudo homesrvctl daemon install
+sudo homesrvctl daemon install --now
+homesrvctl daemon status
+sudo homesrvctl daemon restart
+sudo homesrvctl daemon uninstall
+```
+
+`daemon install` writes `/etc/systemd/system/homesrvctl-daemon.service` by default and reloads systemd. `daemon uninstall` removes the unit but leaves the SQLite state database, config, stack files, and logs intact.
+
+The daemon is read-only, refreshes local stack cache state, and does not expose an API/web server, call provider APIs, run Docker commands, or mutate stacks.
 
 ## Cloudflared Runtime Controls
 
