@@ -179,4 +179,4 @@ The summary cards are shallow shortcuts. The control pane remains the primary na
 - interactive terminal I/O is required
 - bare `homesrvctl` falls back to command help when interactive terminal I/O is not available
 - the TUI needs the same local runtime access as the CLI commands it launches
-- if your local environment has not been refreshed since Textual support landed, reinstall or refresh the venv so the dependency is available
+- if your local environment has not been refreshed since Textual support landed, run `uv sync --extra dev` so the dependency is available

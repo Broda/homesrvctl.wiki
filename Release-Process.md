@@ -24,6 +24,17 @@ Each release publishes:
 - source distribution (`sdist`)
 - wheel
 
+## Local Release Verification
+
+Before tagging, run:
+
+```bash
+uv sync --extra dev
+uv run python -m compileall homesrvctl tests
+uv run pytest -q
+uv build
+```
+
 ## Public Channels
 
 - PyPI is the primary install channel

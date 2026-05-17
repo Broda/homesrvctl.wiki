@@ -60,12 +60,12 @@ homesrvctl install status
 From a local checkout:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -e .
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv sync --extra dev
+uv run homesrvctl version
 ```
 
-If a locally installed checkout exits immediately with `ImportError: cannot import name 'render_template' from 'homesrvctl.templates'`, reinstall from a checkout that includes the template-package import fix and rerun `homesrvctl install status` to confirm which command path is active.
+If a locally installed checkout exits immediately with `ImportError: cannot import name 'render_template' from 'homesrvctl.templates'`, refresh from a checkout that includes the template-package import fix and rerun `uv run homesrvctl install status` to confirm which command path is active.
 
 ## First Run
 
