@@ -212,6 +212,17 @@ homesrvctl ports list --json
 
 `ports list` reports the internal service ports discovered from each rendered stack's compose, healthcheck, environment, and Dockerfile wiring. Use `app init --port NAME=PORT` when a shipped template supports a configurable port and you want a non-default baseline.
 
+## Local State Index
+
+```bash
+homesrvctl db init
+homesrvctl refresh
+homesrvctl db status
+homesrvctl db rebuild
+```
+
+The local state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`. It is a SQLite cache/index for observed local stack metadata and future dashboard/control-plane workflows. It can be rebuilt from the filesystem, is not the source of truth, and does not store secrets.
+
 ## Cloudflared Runtime Controls
 
 ```bash

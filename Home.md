@@ -20,6 +20,7 @@ Home Server Controller (`homesrvctl`) is a CLI for managing a home-server hostin
 - Scaffolds static sites plus static-api, Jekyll, Node, Python, and Rust + React + Postgres app directories
 - Detects existing app/site source families before wrapper or adoption work
 - Generates homesrvctl-owned hosting wrappers for existing static directories and Dockerfile-based apps
+- Maintains a rebuildable local SQLite state index for stack observations
 - Reports stack-internal service ports and supports template-aware scaffold port overrides where a shipped app template exposes them
 - Starts and stops per-hostname Docker Compose stacks
 - Validates the local hosting environment and diagnoses stack routing
@@ -55,6 +56,9 @@ homesrvctl app detect ./existing-app
 homesrvctl app wrap wrapped.example.com --source ./existing-app --service-port 3000
 homesrvctl app init app.example.com --template node --port app=3100
 homesrvctl ports list --stack app.example.com
+homesrvctl db init
+homesrvctl refresh
+homesrvctl db status
 homesrvctl up example.com
 homesrvctl validate
 homesrvctl doctor example.com
@@ -68,6 +72,7 @@ homesrvctl cloudflared reload --dry-run
 - The published Python distribution name is `homesrvctl`.
 - The CLI command is also `homesrvctl`.
 - New starter configs default `cloudflared_config` to `/srv/homesrvctl/cloudflared/config.yml`, while existing installs keep honoring their configured path.
+- The local SQLite state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`; it is a rebuildable cache/index, not the source of truth.
 - The first-class `cloudflared` setup model now uses a dedicated `homesrvctl` group so secret tunnel credentials can stay non-public while remaining readable to trusted operators.
 - Bootstrap is explicit rather than a one-command installer: `assess`, `runtime`, `tunnel`, `wiring`, and `validate` can be run and inspected as separate operator-controlled steps.
 - Tagged releases publish to TestPyPI first, then PyPI, then GitHub Releases.
