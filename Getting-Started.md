@@ -219,9 +219,14 @@ homesrvctl db init
 homesrvctl refresh
 homesrvctl db status
 homesrvctl db rebuild
+homesrvctl list --cached
+homesrvctl list --refresh
+homesrvctl list --live
 ```
 
 The local state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`. It is a SQLite cache/index for observed local stack metadata and future dashboard/control-plane workflows. It can be rebuilt from the filesystem, is not the source of truth, and does not store secrets.
+
+`homesrvctl list` still scans the configured sites root live by default. Use `list --cached` for fast cached reads, `list --refresh` to refresh local stack metadata before listing from the cache, and `list --live` to force the filesystem view. The TUI prefers cached stack-list data when available and falls back to the live list when the cache is missing or empty. A daemon, web UI, and provider observers remain future work.
 
 ## Cloudflared Runtime Controls
 

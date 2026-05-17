@@ -59,6 +59,9 @@ homesrvctl ports list --stack app.example.com
 homesrvctl db init
 homesrvctl refresh
 homesrvctl db status
+homesrvctl list --cached
+homesrvctl list --refresh
+homesrvctl list --live
 homesrvctl up example.com
 homesrvctl validate
 homesrvctl doctor example.com
@@ -72,7 +75,7 @@ homesrvctl cloudflared reload --dry-run
 - The published Python distribution name is `homesrvctl`.
 - The CLI command is also `homesrvctl`.
 - New starter configs default `cloudflared_config` to `/srv/homesrvctl/cloudflared/config.yml`, while existing installs keep honoring their configured path.
-- The local SQLite state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`; it is a rebuildable cache/index, not the source of truth.
+- The local SQLite state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`; it is a rebuildable cache/index, not the source of truth. `homesrvctl list` remains live by default, while `list --cached` and the TUI can use cached stack metadata when available.
 - The first-class `cloudflared` setup model now uses a dedicated `homesrvctl` group so secret tunnel credentials can stay non-public while remaining readable to trusted operators.
 - Bootstrap is explicit rather than a one-command installer: `assess`, `runtime`, `tunnel`, `wiring`, and `validate` can be run and inspected as separate operator-controlled steps.
 - Tagged releases publish to TestPyPI first, then PyPI, then GitHub Releases.
