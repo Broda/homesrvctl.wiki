@@ -42,5 +42,5 @@ uv build
 
 ## Current Release Prep
 
-- `0.4.0` is the next prepared release version.
-- The `0.4.0` release collects the version/install diagnostics and terminal-dashboard readability work that landed after `0.3.0`.
+- The repository currently declares package version `0.5.0`.
+- The next release version is not fixed in this page. Choose the next `X.Y.Z`, update `pyproject.toml` and `CHANGELOG.md`, verify locally, then push the matching `vX.Y.Z` tag.

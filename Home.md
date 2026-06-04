@@ -59,6 +59,7 @@ homesrvctl ports list --stack app.example.com
 homesrvctl db init
 homesrvctl refresh
 homesrvctl db status
+homesrvctl db rebuild
 homesrvctl list --cached
 homesrvctl list --refresh
 homesrvctl list --live
@@ -84,6 +85,8 @@ sudo homesrvctl daemon install --observe-ses --now
 homesrvctl daemon status
 sudo homesrvctl daemon restart
 homesrvctl up example.com
+homesrvctl cleanup test.example.com --dry-run
+homesrvctl cleanup test.example.com --force
 homesrvctl validate
 homesrvctl doctor example.com
 homesrvctl cloudflared setup
