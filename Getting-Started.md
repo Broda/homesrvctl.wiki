@@ -226,6 +226,9 @@ homesrvctl sites list --json
 homesrvctl sites inventory --json
 homesrvctl sites info app.example.com --json
 homesrvctl sites validate app.example.com --json
+homesrvctl sites plan restart app.example.com --json
+homesrvctl sites plan compose-up app.example.com --json
+homesrvctl sites plan compose-pull app.example.com --json
 homesrvctl observe run
 homesrvctl observe run --cloudflare
 homesrvctl observe run --ses
@@ -245,7 +248,7 @@ The local state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`. 
 
 `homesrvctl list` still scans the configured sites root live by default. Use `list --cached` for fast cached reads, `list --refresh` to refresh local stack metadata before listing from the cache, and `list --live` to force the filesystem view. The TUI prefers cached stack-list data when available and falls back to the live list when the cache is missing or empty.
 
-`homesrvctl sites` is the read-only site catalog surface. Use `sites list` for compact automation-friendly rows, `sites inventory` for full discovered Compose/service/source/database hints, `sites info <site>` for one hostname, and `sites validate <site>` for structural catalog checks. The catalog reads Compose files under the configured sites root, but it does not read `.env` files, include Compose `environment` values, or expose secret values.
+`homesrvctl sites` is the read-only site catalog surface. Use `sites list` for compact automation-friendly rows, `sites inventory` for full discovered Compose/service/source/database hints, `sites info <site>` for one hostname, `sites validate <site>` for structural catalog checks, and `sites plan <operation> <site>` for policy-aware planning before guarded `restart`, `compose-up`, or `compose-pull` workflows. Planning does not run Docker Compose mutations. `compose-pull` is allowed only for image-only service stacks; local builds, mixed build/image stacks, and services without pullable images are denied conservatively. The catalog reads Compose files under the configured sites root, but it does not read `.env` files, include Compose `environment` values, or expose secret values.
 
 Optional site annotations live in `~/.config/homesrvctl/sites.yaml`:
 
