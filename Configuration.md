@@ -93,6 +93,32 @@ Resolution order is:
 
 So a stack can select `profile: edge` and still override just `traefik_url` locally.
 
+## Site Catalog Annotations
+
+The read-only `homesrvctl sites` catalog can merge optional user annotations from:
+
+```text
+~/.config/homesrvctl/sites.yaml
+```
+
+Supported annotation keys are intentionally narrow:
+
+```yaml
+sites:
+  app.example.com:
+    display_name: App
+    owner: ops
+    repo: git@example.invalid:ops/app.git
+    tags: [production]
+    notes: primary app
+    health_url: https://app.example.com/healthz
+    expected_statuses: [200, 204]
+    source_project_paths:
+      - /opt/src/app
+```
+
+Unsupported annotation fields are ignored and reported as catalog issues, which avoids accidentally treating secret-like ad hoc keys as public metadata.
+
 ## Cloudflare Token
 
 `cloudflare_api_token` may also be supplied via `CLOUDFLARE_API_TOKEN`.

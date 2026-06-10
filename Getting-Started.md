@@ -222,6 +222,10 @@ homesrvctl db rebuild
 homesrvctl list --cached
 homesrvctl list --refresh
 homesrvctl list --live
+homesrvctl sites list --json
+homesrvctl sites inventory --json
+homesrvctl sites info app.example.com --json
+homesrvctl sites validate app.example.com --json
 homesrvctl observe run
 homesrvctl observe run --cloudflare
 homesrvctl observe run --ses
@@ -240,6 +244,21 @@ homesrvctl daemon status
 The local state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`. It is a SQLite cache/index for observed local stack metadata, local runtime observations, and future dashboard/control-plane workflows. It can be rebuilt from the filesystem and live systems, is not the source of truth, and does not store secrets.
 
 `homesrvctl list` still scans the configured sites root live by default. Use `list --cached` for fast cached reads, `list --refresh` to refresh local stack metadata before listing from the cache, and `list --live` to force the filesystem view. The TUI prefers cached stack-list data when available and falls back to the live list when the cache is missing or empty.
+
+`homesrvctl sites` is the read-only site catalog surface. Use `sites list` for compact automation-friendly rows, `sites inventory` for full discovered Compose/service/source/database hints, `sites info <site>` for one hostname, and `sites validate <site>` for structural catalog checks. The catalog reads Compose files under the configured sites root, but it does not read `.env` files, include Compose `environment` values, or expose secret values.
+
+Optional site annotations live in `~/.config/homesrvctl/sites.yaml`:
+
+```yaml
+sites:
+  app.example.com:
+    owner: ops
+    repo: git@example.invalid:ops/app.git
+    health_url: https://app.example.com/healthz
+    expected_statuses: [200, 204]
+    source_project_paths:
+      - /opt/src/app
+```
 
 `observe run` snapshots read-only local runtime state into SQLite: Docker Compose stack status, local `cloudflared` runtime/config status, and configured Traefik URL reachability. Add `--cloudflare` to include read-only Cloudflare provider observation for token, zone, DNS, and tunnel readiness. Add `--ses` to include read-only AWS SES outbound mail readiness for account sending status, domain identity, DKIM, custom MAIL FROM, and related DNS requirements. `observe status` reads the latest cached observer results without running live checks.
 
