@@ -344,3 +344,8 @@ The current Textual dashboard is operational rather than read-only. It includes:
 - keyboard and mouse support
 
 See [[Terminal-Dashboard]] for details.
+
+## Node container security updates
+
+New Node application and React frontend build templates use Node.js 22.23.4. Existing generated Dockerfiles and running services require separate inspection and updates on every host. Inventory actual stacks with homesrvctl sites inventory --json and Docker Compose. After reviewing application compatibility, update the Node base image, rebuild with docker compose build --pull --no-cache, recreate with docker compose up -d, and check health and logs. React uses Node at build time and nginx at runtime; rebuild its frontend image too. Host OS updates do not update container runtimes. Preserve persistent volumes. No repository change establishes the versions running on the VPS or Raspberry Pis.
+
