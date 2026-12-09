@@ -71,7 +71,7 @@ profiles:
 Per-stack overrides may also be stored in:
 
 ```text
-/srv/homesrvctl/sites/<hostname>/homesrvctl.yml
+<sites_root|apps_root>/<stack>/homesrvctl.yml
 ```
 
 Supported stack-local keys:
@@ -83,9 +83,12 @@ scaffold:
 profile: edge
 docker_network: edge
 traefik_url: http://localhost:9001
+exposure: internal # optional: internal | private | local | tailscale | public (or `public: false`)
 ```
 
 New scaffold and wrapper commands write the `scaffold` block as informational metadata. `config show --stack` and the TUI use it to show the stack type, such as `site/static`, `app/node`, or `app-wrapper/static`. Existing stacks without the block continue to work and show the type as unavailable.
+
+Stacks under `sites_root` and `apps_root` are both discovered across core commands (`list`, `refresh`, `observe run`, `ports list`, `config show --stack`, `doctor`, `up`/`down`/`restart`/`cleanup`, and the TUI). Private / internal stacks (`*.internal`, `*.ts.net`, non-hostname `apps_root` apps, or stacks with `exposure: internal` / `public: false`) skip public Cloudflare ingress, DNS, and external HTTPS checks cleanly.
 
 Resolution order is:
 

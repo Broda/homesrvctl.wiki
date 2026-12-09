@@ -193,14 +193,14 @@ homesrvctl ports list --stack app.example.com
 homesrvctl up app.example.com
 ```
 
-This generates a three-service stack for the current Raspberry Pi-oriented hosting model:
+This generates a three-service stack for Debian/Ubuntu Linux servers (x86_64 VPS or ARM64):
 
 - a React + Vite frontend served by nginx
 - an internal Rust API that exposes `/healthz`
-- a stack-private Postgres database
+- a stack-private Postgres 17 database
 
 Traefik only routes to the frontend service, and nginx proxies `/api` to the Rust backend so browser requests stay on one origin.
-The Rust API image builds with a Rust 1.88 toolchain and its healthcheck verifies Postgres before Docker marks the API healthy.
+The Rust API image builds with Rust `1.100-trixie` (`debian:trixie-slim` runtime, `axum 0.8`, `sqlx 0.8`, `tokio 1.54`) and its healthcheck verifies Postgres before Docker marks the API healthy.
 
 ## Inspect Stack Ports
 
@@ -231,13 +231,7 @@ homesrvctl sites plan compose-up app.example.com --json
 homesrvctl sites plan compose-pull app.example.com --json
 homesrvctl observe run
 homesrvctl observe run --cloudflare
-homesrvctl observe run --ses
 homesrvctl observe status
-homesrvctl infra status
-homesrvctl infra render mail example.com --region us-east-1
-homesrvctl infra plan mail example.com --region us-east-1
-homesrvctl infra plan mail example.com --region us-east-1 --out tfplan
-homesrvctl infra apply mail example.com --plan-file tfplan
 homesrvctl operations list
 homesrvctl operations show 12
 homesrvctl daemon run --once
@@ -246,9 +240,9 @@ homesrvctl daemon status
 
 The local state database defaults to `~/.local/share/homesrvctl/homesrvctl.db`. It is a SQLite cache/index for observed local stack metadata, local runtime observations, and future dashboard/control-plane workflows. It can be rebuilt from the filesystem and live systems, is not the source of truth, and does not store secrets.
 
-`homesrvctl list` still scans the configured sites root live by default. Use `list --cached` for fast cached reads, `list --refresh` to refresh local stack metadata before listing from the cache, and `list --live` to force the filesystem view. The TUI prefers cached stack-list data when available and falls back to the live list when the cache is missing or empty.
+`homesrvctl list` scans `sites_root` and `apps_root` live by default. Use `list --cached` for fast cached reads, `list --refresh` to refresh local stack metadata before listing from the cache, and `list --live` to force the filesystem view. The TUI prefers cached stack-list data when available and falls back to the live list when the cache is missing or empty.
 
-`homesrvctl sites` is the read-only site catalog surface. Use `sites list` for compact automation-friendly rows, `sites inventory` for full discovered Compose/service/source/database hints, `sites info <site>` for one hostname, `sites validate <site>` for structural catalog checks, and `sites plan <operation> <site>` for policy-aware planning before guarded `restart`, `compose-up`, or `compose-pull` workflows. Planning does not run Docker Compose mutations. `compose-pull` is allowed only for image-only service stacks; local builds, mixed build/image stacks, and services without pullable images are denied conservatively. The catalog reads Compose files under the configured sites root, but it does not read `.env` files, include Compose `environment` values, or expose secret values.
+`homesrvctl sites` is the read-only site catalog surface. Use `sites list` for compact automation-friendly rows, `sites inventory` for full discovered Compose/service/source/database hints, `sites info <site>` for one deployment, `sites validate <site>` for structural catalog checks, and `sites plan <operation> <site>` for policy-aware planning before guarded `restart`, `compose-up`, or `compose-pull` workflows. Planning does not run Docker Compose mutations. `compose-pull` is allowed only for image-only service stacks; local builds, mixed build/image stacks, and services without pullable images are denied conservatively. The catalog reads Compose files under `sites_root` and `apps_root`, but it does not read `.env` files, include Compose `environment` values, or expose secret values.
 
 Optional site annotations live in `~/.config/homesrvctl/sites.yaml`:
 
@@ -263,13 +257,9 @@ sites:
       - /opt/src/app
 ```
 
-`observe run` snapshots read-only local runtime state into SQLite: Docker Compose stack status, local `cloudflared` runtime/config status, and configured Traefik URL reachability. Add `--cloudflare` to include read-only Cloudflare provider observation for token, zone, DNS, and tunnel readiness. Add `--ses` to include read-only AWS SES outbound mail readiness for account sending status, domain identity, DKIM, custom MAIL FROM, and related DNS requirements. `observe status` reads the latest cached observer results without running live checks.
+`observe run` snapshots read-only local runtime state into SQLite: Docker Compose stack status, local `cloudflared` runtime/config status, and configured Traefik URL reachability. Add `--cloudflare` to include read-only Cloudflare provider observation for token, zone, DNS, and tunnel readiness (skipping internal/non-public stacks cleanly). `observe status` reads the latest cached observer results without running live checks.
 
-SES observation uses optional AWS SDK support. Install it with `pipx inject homesrvctl boto3` for an existing pipx install, or `pipx install "homesrvctl[aws]"` for a fresh install. It uses `AWS_REGION` or `AWS_DEFAULT_REGION`, the normal AWS credential provider chain, and optional `HOMESRVCTL_SES_DOMAINS=example.com,example.net` to set exact mail domains.
-
-OpenTofu support is explicit and saved-plan based. `infra render mail` writes a generated SES/Cloudflare DNS workspace under `~/.local/share/homesrvctl/infra/workspaces/mail/<domain>` by default, using environment/provider authentication rather than written credentials. `infra plan mail` runs `tofu init` and `tofu plan -detailed-exitcode`; add `--out tfplan` to save a plan file. `infra apply mail` applies only an existing saved plan file and requires an interactive typed confirmation or `--yes`. Saved plan files may contain sensitive values. homesrvctl records sanitized operation/event metadata in SQLite and does not store plan contents or full plan/apply output.
-
-Use `homesrvctl operations list` and `homesrvctl operations show OPERATION_ID` to inspect durable operation history. Operations are visibility records for foreground workflows today; there is no background worker, daemon apply, queued mutation execution, retry, or cancel behavior yet.
+Use `homesrvctl operations list` and `homesrvctl operations show OPERATION_ID` to inspect durable operation history. Operations are visibility records for foreground workflows today; there is no background worker, daemon apply, queued mutation execution, retry, or cancel behavior.
 
 The daemon can run in the foreground for debugging, or as a systemd service on Debian-family hosts:
 
@@ -277,20 +267,18 @@ The daemon can run in the foreground for debugging, or as a systemd service on D
 homesrvctl daemon run --interval-seconds 60
 homesrvctl daemon run --observe-runtime --interval-seconds 60
 homesrvctl daemon run --observe-cloudflare --interval-seconds 300
-homesrvctl daemon run --observe-ses --interval-seconds 300
 sudo homesrvctl daemon install
 sudo homesrvctl daemon install --now
 sudo homesrvctl daemon install --observe-runtime --now
 sudo homesrvctl daemon install --observe-cloudflare --now
-sudo homesrvctl daemon install --observe-ses --now
 homesrvctl daemon status
 sudo homesrvctl daemon restart
 sudo homesrvctl daemon uninstall
 ```
 
-`daemon install` writes `/etc/systemd/system/homesrvctl-daemon.service` by default and reloads systemd. Add `--observe-runtime` to include local runtime observers, `--observe-cloudflare` to include read-only Cloudflare provider observation, and `--observe-ses` to include read-only SES provider observation. `daemon uninstall` removes the unit but leaves the SQLite state database, config, stack files, and logs intact.
+`daemon install` writes `/etc/systemd/system/homesrvctl-daemon.service` by default and reloads systemd. Add `--observe-runtime` to include local runtime observers and `--observe-cloudflare` to include read-only Cloudflare provider observation. `daemon uninstall` removes the unit but leaves the SQLite state database, config, stack files, and logs intact.
 
-The daemon and observers are read-only. They do not expose an API/web server, run Docker mutation commands, or mutate stacks. Cloudflare provider observation reads token, zone, DNS, and tunnel readiness only; it does not create, repair, or delete DNS records. SES observation checks AWS/SES account, identity, DKIM, MAIL FROM, and DNS readiness only; it does not create identities, mutate DNS, generate SMTP credentials, request production access, or send email. OpenTofu apply is foreground-only and saved-plan-only; destroy/import/state surgery, backups, Cloudflare Email Routing, inbound SES, provider mutations, queued/background mutations, daemon apply, and API/web remain future work.
+The daemon and observers are read-only. They do not expose an API/web server, run Docker mutation commands, or mutate stacks. Cloudflare provider observation reads token, zone, DNS, and tunnel readiness only; it does not create, repair, or delete DNS records. Backups, mail providers, API/web, queued/background mutations, and direct provider mutations remain out of scope.
 
 ## Cloudflared Runtime Controls
 
@@ -345,10 +333,14 @@ The current Textual dashboard is operational rather than read-only. It includes:
 
 See [[Terminal-Dashboard]] for details.
 
-## Node container security updates
+## Scaffold container & runtime pins
 
-New Node application and React frontend build templates use Node.js 22.23.4. Existing generated Dockerfiles and running services require separate inspection and updates on every host. Inventory actual stacks with homesrvctl sites inventory --json and Docker Compose. After reviewing application compatibility, update the Node base image, rebuild with docker compose build --pull --no-cache, recreate with docker compose up -d, and check health and logs. React uses Node at build time and nginx at runtime; rebuild its frontend image too. Host OS updates do not update container runtimes. Preserve persistent volumes. No repository change establishes the versions running on the VPS or Raspberry Pis.
+Shipped templates use current official multi-architecture images:
 
+- Python & static-api: `python:3.14-alpine`
+- Jekyll: `ruby:3.4-alpine` (with Ruby 3.4 Jekyll gems `bigdecimal`, `csv`, `base64`, `logger`)
+- Node & React frontend builds: `node:24.24.0-alpine` (React `^19.3.1`, Vite `^8.4.2`, `@vitejs/plugin-react ^6.3.1`)
+- Rust API: `rust:1.100-trixie` / `debian:trixie-slim` (`axum 0.8`, `sqlx 0.8`, `tokio 1.54`)
+- Postgres: `postgres:17-alpine`
 
-The React frontend scaffold now uses Vite ^6.4.4 and @vitejs/plugin-react ^4.7.0 to resolve the Vite/esbuild npm audit findings. For existing projects, update package.json, refresh the lockfile with npm install, run npm audit including development dependencies, and verify npm run build before rebuilding the frontend image. Customized projects should review the Vite 6 migration guide: https://v6.vite.dev/guide/migration . Container CI builds both generated images, audits the frontend build dependencies, and checks Node health responses and nginx static serving. These smoke checks do not establish full Rust/Postgres integration or Raspberry Pi runtime compatibility.
-
+Updating `homesrvctl` does not modify existing generated Dockerfiles or running containers. On each host, inventory stacks with `homesrvctl sites inventory --json`, update Dockerfiles/packages as needed, run `npm audit` / `docker compose build --pull --no-cache`, and recreate containers with `docker compose up -d`. Container CI builds generated Node and React images, audits frontend dependencies (`npm audit --audit-level=low`), and verifies runtime health responses.
