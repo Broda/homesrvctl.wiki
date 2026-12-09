@@ -20,6 +20,8 @@ homesrvctl config show --stack example.com --json
 ```yaml
 tunnel_name: homesrvctl-tunnel
 sites_root: /srv/homesrvctl/sites
+apps_root: /srv/homesrvctl/apps
+volumes_root: /srv/homesrvctl/volumes
 docker_network: web
 traefik_url: http://localhost:80
 cloudflared_config: /srv/homesrvctl/cloudflared/config.yml
@@ -42,13 +44,13 @@ The tunnel credentials JSON is secret material. It should not be world-readable.
 
 The intended daily-operations model is non-root after one-time bootstrap:
 
-- `sudo homesrvctl bootstrap runtime` creates the shared `homesrvctl` group, adds the operator to `homesrvctl` and `docker`, and creates group-writable shared directories
-- `sudo homesrvctl bootstrap wiring` installs systemd wiring plus a narrow sudoers rule for `cloudflared` restart/reload only
+- `sudo homesrvctl bootstrap runtime` creates the shared `homesrvctl` group, adds the operator to `homesrvctl` and `docker`, creates group-writable shared directories (`sites`, `apps`, `volumes`, `cloudflared`, `traefik`), and binds bootstrap Traefik ports to `127.0.0.1` only
+- `homesrvctl bootstrap wiring` converges `/srv/homesrvctl/cloudflared/compose.yml` for Docker Compose `cloudflared` by default (or use `sudo homesrvctl bootstrap wiring --runtime systemd` for systemd wiring plus a narrow sudoers rule)
 - after logging out and back in, the operator can run stack scaffolding, domain mutation, Docker Compose stack lifecycle, and TUI operations without running `homesrvctl` as root
 
 Membership in the Docker group is powerful and should be granted only to trusted operators.
 
-For the shipped bootstrap Traefik runtime, `traefik_url` should target the public web entrypoint on host port 80. Host port 8081 is reserved for the Traefik dashboard/API and should not be used as the Cloudflare Tunnel ingress target.
+For the shipped bootstrap Traefik runtime, `traefik_url` should target the web entrypoint on `http://localhost:80` (bound to `127.0.0.1:80:80`). Loopback port `127.0.0.1:8081` is reserved for the Traefik dashboard/API and should not be used as the Cloudflare Tunnel ingress target.
 
 ## Optional Routing Profiles
 
@@ -115,7 +117,16 @@ sites:
     expected_statuses: [200, 204]
     source_project_paths:
       - /opt/src/app
+    deployment_kind: app
+    app: myapp
+    component: web
+    stack_dir: /opt/services/apps/myapp-web
+    hostnames: [app.example.com]
+    volume_paths:
+      - /opt/services/volumes/myapp-web/data
 ```
+
+Compose file discovery across `homesrvctl` recognizes all four standard filenames (`docker-compose.yml`, `docker-compose.yaml`, `compose.yml`, and `compose.yaml`).
 
 Unsupported annotation fields are ignored and reported as catalog issues, which avoids accidentally treating secret-like ad hoc keys as public metadata.
 
@@ -161,7 +172,7 @@ For `homesrvctl cloudflared status`, those warnings are advisory. If the runtime
 - `homesrvctl cloudflared setup` prints exact shared-group migration commands when a systemd override or config / credentials migration is needed
 - `homesrvctl` does not prompt for `sudo` inside the CLI or TUI; it prints the exact privileged commands for you to run manually
 
-For systemd-managed setups, the critical rule is simple: `homesrvctl` must be updating the same ingress file the active `cloudflared` service is actually running with. If those paths diverge, domain mutation commands now fail early instead of making partial DNS-only changes.
+For both Docker Compose and systemd setups, the critical rule is simple: `homesrvctl` must be updating the same ingress file the active `cloudflared` runtime is actually using (`docker compose` bind-mount or systemd `--config`). If those paths diverge, domain mutation commands now fail early instead of making partial DNS-only changes. `homesrvctl` prefers a running Docker Compose `cloudflared` container when present and falls back to systemd or unmanaged processes otherwise.
 
 ## Operator Model
 

@@ -13,8 +13,9 @@ sudo homesrvctl bootstrap runtime
 homesrvctl bootstrap runtime --dry-run --json
 homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
 homesrvctl bootstrap tunnel --account-id <cloudflare-account-id> --json
-sudo homesrvctl bootstrap wiring
+homesrvctl bootstrap wiring
 homesrvctl bootstrap wiring --dry-run --json
+sudo homesrvctl bootstrap wiring --runtime systemd
 homesrvctl bootstrap validate
 homesrvctl bootstrap validate --json
 ```
@@ -26,7 +27,7 @@ homesrvctl bootstrap validate --json
 - `ready`
 - `unsupported`
 
-relative to the first bootstrap target for Debian-family Raspberry Pi hosts.
+relative to the supported Debian/Ubuntu Linux server bootstrap target.
 
 `bootstrap tunnel` is the first mutating bootstrap slice. It can:
 
@@ -40,23 +41,22 @@ It is intentionally scoped to tunnel provisioning and local tunnel material. Use
 `bootstrap runtime` is the host-baseline bootstrap slice. It can:
 
 - install Docker Engine, Docker Compose, and `cloudflared`
-- create the shared `homesrvctl` Unix group and `/srv/homesrvctl` directory layout
+- create the shared `homesrvctl` Unix group and `/srv/homesrvctl` directory layout (`sites`, `apps`, `volumes`, `cloudflared`, and `traefik`)
 - add the selected operator user to the `homesrvctl` and `docker` groups
 - make stack and shared `cloudflared` directories writable by the trusted operator group
 - create the shared external Docker network
-- write and start the baseline Traefik runtime
+- write and start the baseline Traefik runtime with loopback-only port bindings (`127.0.0.1:80:80` and `127.0.0.1:8081:8080`) so neither the web entrypoint nor dashboard/API is exposed directly on a public VPS interface
 
 It is intentionally scoped to the host runtime baseline. Use `bootstrap wiring` for the final `cloudflared` config and service convergence step.
 
-`bootstrap wiring` is the shared-group cloudflared convergence slice. It can:
+`bootstrap wiring` is the `cloudflared` convergence slice. It defaults to `--runtime docker` (Docker Compose) and also supports `--runtime systemd`. It can:
 
 - create the main config when it is still missing
 - normalize `cloudflared_config` to `/srv/homesrvctl/cloudflared/config.yml`
 - migrate local tunnel credentials into the shared config directory
 - write the shared cloudflared config
-- install the required systemd unit or override
-- install a scoped sudoers policy that allows `homesrvctl` group members to restart or reload only the `cloudflared` service
-- enable the `cloudflared` service
+- in `--runtime docker` mode (default): write `/srv/homesrvctl/cloudflared/compose.yml` and start `cloudflared` via `docker compose up -d`
+- in `--runtime systemd` mode (requires `sudo`): install the required systemd unit or override, install a scoped sudoers policy for `cloudflared` restart/reload, and enable the `cloudflared` service
 
 It expects the tunnel credentials to already exist locally, typically from `bootstrap tunnel` or an earlier local `cloudflared` setup.
 In the supported shared-group model, the shared config directory and config file are writable for trusted operators while the tunnel credentials JSON remains non-public and group-readable.
@@ -74,16 +74,16 @@ Operators should log out and back in after group membership changes so the curre
 
 For existing hosts, `homesrvctl` still works as an operator CLI over the established Cloudflare Tunnel, Traefik, and Docker Compose model.
 
-For the first Debian-family Raspberry Pi target, `homesrvctl` now ships explicit bootstrap slices for assessment, host runtime bootstrap, Cloudflare tunnel provisioning, shared-group `cloudflared` wiring, and final baseline validation. What is not shipped is a single fully automated first-run wizard; the supported path is the explicit command sequence above.
+For Debian/Ubuntu Linux servers (VPS or home server), `homesrvctl` now ships explicit bootstrap slices for assessment, host runtime bootstrap, Cloudflare tunnel provisioning, Docker Compose (or systemd) `cloudflared` wiring, and final baseline validation. What is not shipped is a single fully automated first-run wizard; the supported path is the explicit command sequence above.
 
-## Planned First Target
+## Supported Target
 
-The first bootstrap target is:
+The bootstrap target is:
 
-- Raspberry Pi OS / Debian-family Linux
+- Debian / Ubuntu Linux (x86_64 VPS or ARM64 server)
 - `apt` + `systemd`
-- one shared host tunnel
-- Traefik retained as the local ingress router
+- one shared host tunnel (Docker Compose `cloudflared` by default; systemd optional)
+- Traefik retained as the loopback-only local ingress router
 - Cloudflare API token as the primary setup credential
 
 Browser-login-based setup may come later, but it is not the first target.

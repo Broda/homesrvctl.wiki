@@ -11,7 +11,7 @@
 - a shared external Docker network such as `web` already exists
 - the Cloudflare Tunnel is locally managed and already functional
 
-That remains the core operating model. For an already-built platform, `homesrvctl` provides management and inspection. For the first Debian-family Raspberry Pi target, the shipped bootstrap commands can now converge the baseline runtime, shared tunnel, `cloudflared` wiring, and final readiness checks as explicit operator-run slices.
+That remains the core operating model. For an already-built platform, `homesrvctl` provides management and inspection. For Debian/Ubuntu Linux servers (VPS or home server), the shipped bootstrap commands can converge the baseline runtime, shared tunnel, Docker Compose (or systemd) `cloudflared` wiring, and final readiness checks as explicit operator-run slices.
 
 The shipped bootstrap sequence is:
 
@@ -20,17 +20,17 @@ homesrvctl bootstrap assess
 homesrvctl bootstrap assess --json
 sudo homesrvctl bootstrap runtime
 homesrvctl bootstrap tunnel --account-id <cloudflare-account-id>
-sudo homesrvctl bootstrap wiring
+homesrvctl bootstrap wiring
 homesrvctl bootstrap validate
 ```
 
-`bootstrap assess` is non-mutating. It reports whether the host looks `fresh`, `partial`, `ready`, or `unsupported` relative to the first Debian-family Raspberry Pi bootstrap target.
+`bootstrap assess` is non-mutating. It reports whether the host looks `fresh`, `partial`, `ready`, or `unsupported` relative to the supported Debian/Ubuntu Linux server target.
 
-`bootstrap runtime` is the host-baseline bootstrap slice. It installs Docker Engine, Docker Compose, and `cloudflared`, creates the shared `homesrvctl` group and `/srv/homesrvctl` directory layout, creates the external Docker network, and writes plus starts the baseline Traefik runtime.
+`bootstrap runtime` is the host-baseline bootstrap slice. It installs Docker Engine, Docker Compose, and `cloudflared`, creates the shared `homesrvctl` group and `/srv/homesrvctl` directory layout (`sites`, `apps`, `volumes`, `cloudflared`, `traefik`), creates the external Docker network, and writes plus starts the baseline Traefik runtime bound to loopback only (`127.0.0.1:80:80` and `127.0.0.1:8081:8080`).
 
 `bootstrap tunnel` creates the shared Cloudflare tunnel when needed, writes local bootstrap tunnel material, and updates the main config to the resolved tunnel UUID.
 
-`bootstrap wiring` is the shared-group cloudflared convergence slice. It normalizes the config path to `/srv/homesrvctl/cloudflared/config.yml`, migrates tunnel credentials into the shared directory, installs the required systemd unit or override, and enables the `cloudflared` service.
+`bootstrap wiring` converges `/srv/homesrvctl/cloudflared/config.yml`, migrates tunnel credentials into the shared directory, and writes/starts `/srv/homesrvctl/cloudflared/compose.yml` via Docker Compose by default (`--runtime docker`). Pass `sudo homesrvctl bootstrap wiring --runtime systemd` if you prefer a systemd unit.
 
 `bootstrap validate` is the final shipped bootstrap check. It composes bootstrap assessment, host validation, tunnel resolution, and shared-group `cloudflared` setup readiness into one explicit `ready`, `not_ready`, or `unsupported` result for the current host.
 
@@ -309,13 +309,13 @@ See [[Tunnel-Inspection]] for tunnel resolution details and API-backed tunnel st
 
 ## Bootstrap Direction
 
-The product direction is to keep improving the first-class bootstrap workflow for fresh Raspberry Pi hosts while preserving explicit operator control over host-changing steps.
+The product direction is to keep improving the first-class bootstrap workflow for fresh Debian/Ubuntu Linux servers (VPS or home server) while preserving explicit operator control over host-changing steps.
 
-Planned target:
+Supported target:
 
-- Raspberry Pi OS / Debian-family Linux
-- one shared host tunnel
-- Traefik retained as the local ingress router
+- Debian / Ubuntu Linux (x86_64 VPS or ARM64 server)
+- one shared host tunnel (Docker Compose `cloudflared` by default; systemd optional)
+- Traefik retained as the loopback-only local ingress router
 - Cloudflare API token as the primary setup credential
 
 Desired end state:
